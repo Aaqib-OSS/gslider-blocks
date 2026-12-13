@@ -78,6 +78,8 @@ if ( ! class_exists( ProductCardBuilder::class, false ) ) {
          * - `out_of_stock_text`: text for that badge; empty keeps "Out of stock".
          * - `image_size`: image size, default `woocommerce_thumbnail`.
          * - `lazy_load`: whether the image loads lazily, default true.
+         * - `fetch_priority`: `high` to ask the browser for the image first;
+         *   anything else leaves WordPress's choice.
          *
          * @since 1.2.4
          *
@@ -142,7 +144,11 @@ if ( ! class_exists( ProductCardBuilder::class, false ) ) {
 
             $image_size = isset( $context['image_size'] ) && '' !== (string) $context['image_size'] ? (string) $context['image_size'] : 'woocommerce_thumbnail';
             $lazy_load  = ! isset( $context['lazy_load'] ) || ! empty( $context['lazy_load'] );
-            $image      = self::shows( $context, 'show_image' ) ? $product->get_image( $image_size, array( 'loading' => $lazy_load ? 'lazy' : 'eager' ) ) : '';
+            $image_attr = array( 'loading' => $lazy_load ? 'lazy' : 'eager' );
+            if ( isset( $context['fetch_priority'] ) && 'high' === $context['fetch_priority'] ) {
+                $image_attr['fetchpriority'] = 'high';
+            }
+            $image = self::shows( $context, 'show_image' ) ? $product->get_image( $image_size, $image_attr ) : '';
 
             $badge = '';
             if ( ! empty( $context['show_out_of_stock_badge'] ) && ! $product->is_in_stock() ) {
