@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T20:46:54+00:00\n"
+"POT-Creation-Date: 2026-12-13T20:50:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: gslider-blocks\n"
@@ -618,64 +618,64 @@ msgstr ""
 msgid "These settings were not made by this site."
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:333
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:332
 msgid "Latest products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:334
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:333
 msgid "Featured products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:335
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:334
 msgid "On sale products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:336
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:335
 msgid "Best-selling products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:337
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:336
 msgid "Top rated products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:338
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:337
 msgid "Related products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:339
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:338
 msgid "You may also like"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:340
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:339
 msgid "You may be interested in"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:341
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:340
 msgid "Selected products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:343
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:342
 #: src/blocks/product-carousel/inspector/ProductsPanel.js:719
 msgid "Products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:356
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:355
 msgid "Previous products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:357
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:356
 msgid "Next products"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:621
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:620
 msgid "Left Arrow"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:622
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:621
 msgid "Right Arrow"
 msgstr ""
 
-#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:653
+#: includes/Blocks/ProductCarousel/ProductCarouselRenderer.php:652
 msgid "Product thumbnails"
 msgstr ""
 
