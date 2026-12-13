@@ -28,7 +28,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 707,
+  "totalAttributes": 710,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -83,6 +83,11 @@
     "filterRelation": [
       "all",
       "any"
+    ],
+    "freeProducts": [
+      "include",
+      "only",
+      "exclude"
     ],
     "imageColorMode": [
       "normal",
@@ -346,6 +351,18 @@
     "filterRelation": {
       "type": "string",
       "default": "all"
+    },
+    "priceMin": {
+      "type": "string",
+      "default": ""
+    },
+    "priceMax": {
+      "type": "string",
+      "default": ""
+    },
+    "freeProducts": {
+      "type": "string",
+      "default": "include"
     },
     "stockStatuses": {
       "type": "array",

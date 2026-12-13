@@ -33,6 +33,8 @@ The attributes that decide which products show and how the carousel behaves:
 | `hideOutOfStock` | boolean | `false` | Leaves sold-out products out; the store's own setting applies as well. |
 | `featuredFilter` | string | `all` | `only` (featured only) or `exclude` (not featured), combined with the source and every other filter; not for the featured source or picked products. |
 | `filterRelation` | string | `all` | `any`: a product matches any of the chosen categories, tags, brands, attribute or taxonomy terms instead of all of them. Visibility, stock, featured and exclusion rules always apply. The editor preview matches all of them. |
+| `priceMin`, `priceMax` | string | `''` | A price range in the store currency, from WooCommerce's price lookup: a variable product matches when its price range meets it. With prices shown including tax but stored without, the range loses the tax first, as WooCommerce's price filter does. |
+| `freeProducts` | string | `include` | `only` (free products only) or `exclude` (no free products). |
 | `stockStatuses` | array | `[]` | `instock`, `outofstock`, `onbackorder`: only these statuses; empty shows every status. With sold-out products hidden (by the block or the store), out of stock never shows. Picks stay as picked. |
 | `lowStockOnly` | boolean | `false` | Only products whose managed stock is above zero and at or under the store's low stock threshold. |
 | `onlyWithImage` | boolean | `false` | Only products with a featured image, so no placeholder card shows; the query fills up from the others. Picked products stay as picked. |

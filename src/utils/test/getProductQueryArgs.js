@@ -2,6 +2,7 @@
  * Internal dependencies
  */
 import {
+	readPrice,
 	countTermFilters,
 	keepWithImage,
 	getProductQueryArgs,
@@ -628,5 +629,46 @@ describe( 'Stock status and low stock', () => {
 		expect( getProductQueryArgs( { lowStockOnly: true } ).per_page ).toBe(
 			26
 		);
+	} );
+} );
+
+describe( 'Price range and free products', () => {
+	it( 'reads prices and sends minor units to the Store API', () => {
+		expect( readPrice( '12,5' ) ).toBe( 12.5 );
+		expect( readPrice( '' ) ).toBeNull();
+		expect( readPrice( 'x' ) ).toBeNull();
+		const args = getProductQueryArgs( { priceMin: '20', priceMax: '10' } );
+		expect( [ args.min_price, args.max_price ] ).toEqual( [ 1000, 2000 ] );
+		// The Store API skips a zero filter: one minor unit, and the preview keeps the free ones.
+		const free = getProductQueryArgs( { freeProducts: 'only' } );
+		expect( [ free.min_price, free.max_price, free.per_page ] ).toEqual( [
+			0, 1, 26,
+		] );
+		expect(
+			keepWithImage(
+				[
+					{ id: 1, prices: { price: '0' } },
+					{ id: 2, prices: { price: '1' } },
+					{
+						id: 3,
+						prices: {
+							price: '500',
+							price_range: { min_amount: '0' },
+						},
+					},
+				],
+				{ freeProducts: 'only' }
+			).map( ( p ) => p.id )
+		).toEqual( [ 1, 3 ] );
+		expect(
+			getProductQueryArgs( { freeProducts: 'exclude' } ).min_price
+		).toBe( 1 );
+		expect(
+			getProductQueryArgs( {
+				productSource: 'picked',
+				includeProducts: '3',
+				priceMax: '5',
+			} ).max_price
+		).toBeUndefined();
 	} );
 } );
