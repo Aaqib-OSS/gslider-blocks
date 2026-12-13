@@ -819,6 +819,24 @@ if ( ! class_exists( 'WC_Product' ) ) {
 		}
 
 		/**
+		 * Data store stand-in: lists the internal meta keys.
+		 *
+		 * @return object
+		 */
+		public function get_data_store() {
+			return new class() {
+				/**
+				 * Internal meta keys.
+				 *
+				 * @return string[]
+				 */
+				public function get_internal_meta_keys() {
+					return [ '_sku', '_price', '_regular_price', '_sale_price', 'total_sales', '_stock', '_stock_status' ];
+				}
+			};
+		}
+
+		/**
 		 * A meta value.
 		 *
 		 * @param string $key    Meta key.
@@ -1243,6 +1261,21 @@ if ( ! function_exists( 'gslider_wc_stub_add_term' ) ) {
 			'slug'     => 'term-' . (int) $id,
 			'taxonomy' => (string) $taxonomy,
 		];
+	}
+}
+
+if ( ! function_exists( 'is_protected_meta' ) ) {
+	/**
+	 * Stub for WordPress is_protected_meta(): keys that start with "_", or
+	 * that the `is_protected_meta` filter protects.
+	 *
+	 * @param string $meta_key  Meta key.
+	 * @param string $meta_type Object type.
+	 * @return bool
+	 */
+	function is_protected_meta( $meta_key, $meta_type = '' ) {
+		$protected = '' !== (string) $meta_key && '_' === ( (string) $meta_key )[0];
+		return (bool) apply_filters( 'is_protected_meta', $protected, $meta_key, $meta_type );
 	}
 }
 

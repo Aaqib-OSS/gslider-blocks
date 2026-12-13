@@ -92,6 +92,8 @@ if ( ! class_exists( ProductCardBuilder::class, false ) ) {
          *   details under the price (default off), each with a label from
          *   `sku_label`, `brand_label`, `weight_label` or `dimensions_label`
          *   (empty keeps the default).
+         * - `show_custom_field`: the value of the public custom field
+         *   `custom_field_key` as the last detail, with `custom_field_label`.
          * - `show_categories`, `show_tags`: category and tag labels above the name
          *   (default off), at most `category_max` / `tag_max` terms each (1 to 10,
          *   default 2), linked to their archives unless `term_links` is false.
@@ -381,7 +383,52 @@ if ( ! class_exists( ProductCardBuilder::class, false ) ) {
                 $label   = '' !== $label ? $label : $default_label;
                 $items[] = '<div class="gslider-product-carousel-meta-item is-' . $key . '"><dt>' . esc_html( $label ) . '</dt> <dd>' . esc_html( $value ) . '</dd></div>';
             }
+
+            // One chosen public custom field; its label is optional.
+            $field = ! empty( $context['show_custom_field'] ) ? self::custom_field_value( $product, (string) ( $context['custom_field_key'] ?? '' ) ) : '';
+            if ( '' !== $field ) {
+                $label   = trim( wp_strip_all_tags( (string) ( $context['custom_field_label'] ?? '' ) ) );
+                $items[] = '<div class="gslider-product-carousel-meta-item is-custom-field">' . ( '' !== $label ? '<dt>' . esc_html( $label ) . '</dt> ' : '' ) . '<dd>' . esc_html( $field ) . '</dd></div>';
+            }
             return $items ? '<dl class="gslider-product-carousel-meta">' . implode( '', $items ) . '</dl>' : '';
+        }
+
+        /**
+         * The value of a public custom field as plain text.
+         *
+         * Protected fields (a key that starts with an underscore, or one the
+         * `is_protected_meta` filter protects), WooCommerce's own product data
+         * and `wp_` keys, and values that are not plain text never print.
+         *
+         * @param \WC_Product $product Product.
+         * @param string      $key     Meta key.
+         * @return string
+         */
+        public static function custom_field_value( \WC_Product $product, string $key ): string {
+            $key = trim( $key );
+            if ( '' === $key || strlen( $key ) > 255 || is_protected_meta( $key, 'post' ) || 0 === stripos( $key, 'wp_' ) || self::is_internal_key( $product, $key ) ) {
+                return '';
+            }
+            $value = $product->get_meta( $key, true );
+            if ( ! is_scalar( $value ) || is_bool( $value ) ) {
+                return '';
+            }
+            return trim( wp_strip_all_tags( (string) $value ) );
+        }
+
+        /**
+         * Whether a key holds WooCommerce's own product data (such as
+         * `total_sales`), which is not a custom field: WC_Data::get_meta()
+         * would return it through its getter.
+         *
+         * @param \WC_Product $product Product.
+         * @param string      $key     Meta key.
+         * @return bool
+         */
+        private static function is_internal_key( \WC_Product $product, string $key ): bool {
+            $store = is_callable( array( $product, 'get_data_store' ) ) ? $product->get_data_store() : null;
+            return is_object( $store ) && is_callable( array( $store, 'get_internal_meta_keys' ) )
+                && in_array( $key, (array) $store->get_internal_meta_keys(), true );
         }
 
         /**
