@@ -127,12 +127,14 @@ export default function BoxShadowSettingsControl( {
 						<Control
 							label={ __( 'Blur', 'gslider-blocks' ) }
 							type="range"
+							min={ 0 }
 							value={ boxShadow[ 2 ] }
 							onChangeHandler={ ( e ) => onChangeHandler( e, 2 ) }
 						/>
 						<Control
 							label={ __( 'Spread', 'gslider-blocks' ) }
 							type="range"
+							min={ 0 }
 							value={ boxShadow[ 3 ] }
 							onChangeHandler={ ( e ) => onChangeHandler( e, 3 ) }
 						/>
