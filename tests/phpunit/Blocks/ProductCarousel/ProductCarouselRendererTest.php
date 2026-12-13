@@ -643,6 +643,8 @@ class ProductCarouselRendererTest {
 		$this->assert_contains( 'gslider-product-carousel-theme-card', $theme, 'Every slide holds the theme\'s loop item' );
 		$this->assert_not_contains( 'gslider-product-carousel-card', $theme, 'The GSlider card is not printed' );
 		$this->assert_not_contains( 'is-theme-card', $this->wrapper_class_of( ProductCarouselRenderer::render( array( 'cardSource' => 'other' ) ) ), 'An unknown card value keeps the GSlider card' );
+		$this->assert_contains( 'has-arrows-on-hover', $this->wrapper_class_of( ProductCarouselRenderer::render( array( 'navigationArrowVisibility' => 'hover' ) ) ), 'Arrows on hover are a wrapper class' );
+		$this->assert_not_contains( 'has-arrows-on-hover', $this->wrapper_class_of( ProductCarouselRenderer::render( array( 'navigationArrowVisibility' => 'sometimes' ) ) ), 'An unknown visibility keeps the arrows always visible' );
 
 		$this->assert_same( array(), ProductCarouselRenderer::visibility_classes( array() ), 'The block shows on every device by default' );
 		$this->assert_same( array( 'is-hidden-desktop', 'is-hidden-mobile' ), ProductCarouselRenderer::visibility_classes( array( 'hideOnDevice' => array( 'Desktop' => true, 'Tablet' => false, 'Mobile' => true ) ) ), 'Each hidden device is a wrapper class' );
