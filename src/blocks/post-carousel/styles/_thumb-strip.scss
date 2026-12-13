@@ -1,8 +1,0 @@
-@use "../../../carousel/thumb-strip" as strip;
-
-/* Post Carousel - Thumbnail strip under the carousel. */
-
-.gslider-post-carousel-wrapper.has-thumb-strip {
-
-	@include strip.thumb-strip;
-}
