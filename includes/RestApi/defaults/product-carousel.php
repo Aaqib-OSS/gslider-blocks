@@ -764,6 +764,7 @@ return [
 	'imageColorMode' => 'normal',
 	'imageTintColor' => 'rgba(0, 0, 0, 0.3)',
 	'imageHoverEffect' => 'none',
+	'cardSource' => 'gslider',
 	'equalHeight' => true,
 	'wholeCardLink' => false,
 	'productTextAlign' => [

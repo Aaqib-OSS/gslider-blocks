@@ -26,7 +26,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 673,
+  "totalAttributes": 674,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -44,6 +44,10 @@
     "autoplayProgressPosition": [
       "top",
       "bottom"
+    ],
+    "cardSource": [
+      "gslider",
+      "theme"
     ],
     "carouselDirection": [
       "horizontal",
@@ -1760,6 +1764,10 @@
     "imageHoverEffect": {
       "type": "string",
       "default": "none"
+    },
+    "cardSource": {
+      "type": "string",
+      "default": "gslider"
     },
     "equalHeight": {
       "type": "boolean",
