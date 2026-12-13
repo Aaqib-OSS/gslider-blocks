@@ -26,7 +26,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 597,
+  "totalAttributes": 600,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -69,12 +69,25 @@
       "right",
       "over"
     ],
+    "imageColorMode": [
+      "normal",
+      "grayscale",
+      "grayscale-hover",
+      "color-hover",
+      "tint"
+    ],
     "imageHoverEffect": [
       "none",
       "fade",
       "slide",
       "zoom",
       "flip"
+    ],
+    "imageHoverZoom": [
+      "none",
+      "zoom-in",
+      "zoom-out",
+      "fade"
     ],
     "navigationArrowDirection": [
       "row",
@@ -1643,6 +1656,18 @@
     "productPlaceholderUrl": {
       "type": "string",
       "default": ""
+    },
+    "imageHoverZoom": {
+      "type": "string",
+      "default": "none"
+    },
+    "imageColorMode": {
+      "type": "string",
+      "default": "normal"
+    },
+    "imageTintColor": {
+      "type": "string",
+      "default": "rgba(0, 0, 0, 0.3)"
     },
     "imageHoverEffect": {
       "type": "string",
