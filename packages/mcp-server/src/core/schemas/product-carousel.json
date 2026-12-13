@@ -17,7 +17,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 414,
+  "totalAttributes": 419,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -1335,6 +1335,14 @@
         "Mobile": true
       }
     },
+    "showProductRating": {
+      "type": "object",
+      "default": {
+        "Desktop": true,
+        "Tablet": true,
+        "Mobile": true
+      }
+    },
     "equalHeight": {
       "type": "boolean",
       "default": true
@@ -2044,6 +2052,26 @@
     "productButtonBorderRadiusLink": {
       "type": "boolean",
       "default": true
+    },
+    "showReviewCount": {
+      "type": "boolean",
+      "default": false
+    },
+    "showEmptyRating": {
+      "type": "boolean",
+      "default": false
+    },
+    "ratingStarColor": {
+      "type": "string",
+      "default": ""
+    },
+    "ratingStarSize": {
+      "type": "object",
+      "default": {
+        "Desktop": "",
+        "Tablet": "",
+        "Mobile": ""
+      }
     },
     "saleBadgeColor": {
       "type": "string",

@@ -26,6 +26,7 @@ import EmptyResultPanel from './inspector/EmptyResultPanel';
 import SeoPanel from './inspector/SeoPanel';
 import CardStylePanel from './inspector/CardStylePanel';
 import { ButtonPanel, ButtonStylePanel } from './inspector/ButtonPanels';
+import { RatingPanel, RatingStylePanel } from './inspector/RatingPanels';
 import {
 	NameStylePanel,
 	PriceStylePanel,
@@ -104,6 +105,12 @@ const Inspector = ( { attributes, setAttributes } ) => {
 							onToggle={ () => togglePanel( 'pagination' ) }
 						/>
 					) }
+					<RatingPanel
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+						isOpen={ openPanel === 'rating' }
+						onToggle={ () => togglePanel( 'rating' ) }
+					/>
 					<ButtonPanel
 						attributes={ attributes }
 						setAttributes={ setAttributes }
@@ -146,6 +153,13 @@ const Inspector = ( { attributes, setAttributes } ) => {
 						deviceType={ deviceType }
 						isOpen={ openPanel === 'price-style' }
 						onToggle={ () => togglePanel( 'price-style' ) }
+					/>
+					<RatingStylePanel
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+						deviceType={ deviceType }
+						isOpen={ openPanel === 'rating-style' }
+						onToggle={ () => togglePanel( 'rating-style' ) }
 					/>
 					<SaleBadgeStylePanel
 						attributes={ attributes }
