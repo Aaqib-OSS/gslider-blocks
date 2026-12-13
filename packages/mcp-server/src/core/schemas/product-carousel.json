@@ -28,7 +28,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 693,
+  "totalAttributes": 694,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -245,6 +245,11 @@
       "inline",
       "boxed"
     ],
+    "saleFilter": [
+      "all",
+      "on_sale",
+      "not_on_sale"
+    ],
     "thumbStripSize": [
       "small",
       "fill"
@@ -323,6 +328,10 @@
     "onlyWithImage": {
       "type": "boolean",
       "default": false
+    },
+    "saleFilter": {
+      "type": "string",
+      "default": "all"
     },
     "variationCards": {
       "type": "string",

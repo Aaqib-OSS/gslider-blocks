@@ -49,6 +49,7 @@ return [
 	'hideOutOfStock' => false,
 	'featuredFilter' => 'all',
 	'onlyWithImage' => false,
+	'saleFilter' => 'all',
 	'variationCards' => 'off',
 	'relatedProduct' => 0,
 	'relatedFallback' => 'none',
