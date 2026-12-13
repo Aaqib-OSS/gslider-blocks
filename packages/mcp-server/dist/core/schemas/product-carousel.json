@@ -28,7 +28,7 @@
       "cards"
     ]
   },
-  "totalAttributes": 689,
+  "totalAttributes": 690,
   "slideItemSchema": {
     "type": "dynamicQuery",
     "source": "WooCommerce products",
@@ -243,6 +243,11 @@
     "thumbStripSize": [
       "small",
       "fill"
+    ],
+    "variationCards": [
+      "off",
+      "variations",
+      "both"
     ]
   },
   "attributes": {
@@ -305,6 +310,10 @@
     "hideOutOfStock": {
       "type": "boolean",
       "default": false
+    },
+    "variationCards": {
+      "type": "string",
+      "default": "off"
     },
     "relatedProduct": {
       "type": "number",

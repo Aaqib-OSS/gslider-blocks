@@ -1257,6 +1257,25 @@ if ( ! class_exists( 'WC_Product_Variation' ) ) {
 		}
 
 		/**
+		 * Whether WooCommerce shows the variation: published, with a price.
+		 *
+		 * @return bool
+		 */
+		public function variation_is_visible() {
+			return 'publish' === $this->get_status() && '' !== (string) $this->get_price();
+		}
+
+		/**
+		 * The variation's attributes, `attribute_*` => value, from the
+		 * `_gslider_stub_attributes` meta.
+		 *
+		 * @return array
+		 */
+		public function get_variation_attributes() {
+			return (array) $this->get_meta( '_gslider_stub_attributes' );
+		}
+
+		/**
 		 * Parent product ID.
 		 *
 		 * @return int
