@@ -259,16 +259,19 @@ Thank you to all the amazing people who contribute to GSlider Blocks!
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/barkya28"><img src="https://avatars.githubusercontent.com/u/122352361?v=4" width="100px;" alt="barkya28"/></a><br /><sub><b>barkya28</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/devmuhib009"><img src="https://avatars.githubusercontent.com/u/142894870?v=4" width="100px;" alt="Muhibul&nbs..."/></a><br /><sub><b>Muhibul&nbs...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/ect2000"><img src="https://avatars.githubusercontent.com/u/107069576?v=4" width="100px;" alt="Emilio&nbsp..."/></a><br /><sub><b>Emilio&nbsp...</b></sub></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/flaviomartil"><img src="https://avatars.githubusercontent.com/u/60192455?v=4" width="100px;" alt="Flávio&nbsp;Martil"/></a><br /><sub><b>Flávio&nbsp;Martil</b></sub></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/flaviomartil"><img src="https://avatars.githubusercontent.com/u/60192455?v=4" width="100px;" alt="Flávio&nbsp..."/></a><br /><sub><b>Flávio&nbsp...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/irfat-ifti"><img src="https://avatars.githubusercontent.com/u/197045488?v=4" width="100px;" alt="Md.&nbsp;Ir..."/></a><br /><sub><b>Md.&nbsp;Ir...</b></sub></td>
     </tr>
     <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jay23606"><img src="https://avatars.githubusercontent.com/u/4602056?v=4" width="100px;" alt="Jay"/></a><br /><sub><b>Jay</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/madhavidayma21"><img src="https://avatars.githubusercontent.com/u/98448374?v=4" width="100px;" alt="Madhavi&nbs..."/></a><br /><sub><b>Madhavi&nbs...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/mahender9390"><img src="https://avatars.githubusercontent.com/u/190497135?v=4" width="100px;" alt="Vennapuredd..."/></a><br /><sub><b>Vennapuredd...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/pralav-25"><img src="https://avatars.githubusercontent.com/u/174412353?v=4" width="100px;" alt="Pralav&nbsp..."/></a><br /><sub><b>Pralav&nbsp...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/riteshyadav33302111-cell"><img src="https://avatars.githubusercontent.com/u/258157346?v=4" width="100px;" alt="Ritesh&nbsp..."/></a><br /><sub><b>Ritesh&nbsp...</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/rue-eru"><img src="https://avatars.githubusercontent.com/u/162464326?v=4" width="100px;" alt="L"/></a><br /><sub><b>L</b></sub></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Sinkleberg"><img src="https://avatars.githubusercontent.com/u/1676751?v=4" width="100px;" alt="Sgt_Sinky"/></a><br /><sub><b>Sgt_Sinky</b></sub></td>
+    </tr>
+    <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/tu-lasizzzz"><img src="https://avatars.githubusercontent.com/u/172914448?v=4" width="100px;" alt="Tulasi&nbsp..."/></a><br /><sub><b>Tulasi&nbsp...</b></sub></td>
     </tr>
   </tbody>
