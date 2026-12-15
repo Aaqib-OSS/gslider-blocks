@@ -36,6 +36,14 @@ const generateFlexiContentItemStyle = ( attributes ) => {
 		sliderItemHoverBackgroundImageRepeat,
 		sliderItemHoverBackgroundImageSize,
 		/** End slider Item Background */
+
+		sliderItemOverlaySwitcher,
+		sliderItemOverlayType,
+		sliderItemOverlayClassicColor,
+		sliderItemOverlayGradientColor,
+		sliderItemOverlayCustomGradientSwitcher,
+		sliderItemOverlayCustomGradientInputValue,
+		sliderItemOverlayOpacity,
 	} = attributes;
 
 	/**
@@ -207,9 +215,44 @@ const generateFlexiContentItemStyle = ( attributes ) => {
             }
         }
     `;
+	/**
+	 * Background overlay: a ::before layer between the slide background and
+	 * its content, built the same way as the Image Slider item overlay.
+	 */
+	let sliderItemOverlayCSS = '';
+	if ( sliderItemOverlaySwitcher ) {
+		const overlayColor =
+			sliderItemOverlayType === 'gradient'
+				? sliderItemOverlayGradientColor
+				: sliderItemOverlayClassicColor;
+		const overlayBackground =
+			sliderItemOverlayType === 'gradient' &&
+			sliderItemOverlayCustomGradientSwitcher &&
+			sliderItemOverlayCustomGradientInputValue
+				? sliderItemOverlayCustomGradientInputValue
+				: overlayColor;
+
+		sliderItemOverlayCSS = `
+        .${ blockId }.flexi-content-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: ${ overlayBackground || 'transparent' };
+            opacity: ${ sliderItemOverlayOpacity ?? 0.5 };
+            z-index: 1;
+            pointer-events: none;
+        }
+        .${ blockId }.flexi-content-item > * {
+            position: relative;
+            z-index: 2;
+        }`;
+	}
+
 	/** End All Block Style */
 
-	return `${ flexiContentItemCSS }`.replace( /\s+/g, ' ' ).trim();
+	return `${ flexiContentItemCSS }${ sliderItemOverlayCSS }`
+		.replace( /\s+/g, ' ' )
+		.trim();
 };
 
 export default generateFlexiContentItemStyle;

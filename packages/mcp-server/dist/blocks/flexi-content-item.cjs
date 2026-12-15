@@ -195,6 +195,34 @@ var attributes = {
       Tablet: "cover",
       Mobile: "cover"
     }
+  },
+  sliderItemOverlaySwitcher: {
+    type: "boolean",
+    default: false
+  },
+  sliderItemOverlayType: {
+    type: "string",
+    default: "classic"
+  },
+  sliderItemOverlayClassicColor: {
+    type: "string",
+    default: "#000000"
+  },
+  sliderItemOverlayGradientColor: {
+    type: "string",
+    default: ""
+  },
+  sliderItemOverlayCustomGradientSwitcher: {
+    type: "boolean",
+    default: false
+  },
+  sliderItemOverlayCustomGradientInputValue: {
+    type: "string",
+    default: ""
+  },
+  sliderItemOverlayOpacity: {
+    type: "number",
+    default: 0.5
   }
   /** End slider Item Background */
 };
@@ -235,8 +263,15 @@ var generateFlexiContentItemStyle = (attributes2) => {
     sliderItemHoverBackgroundImagePosition,
     sliderItemHoverBackgroundImageAttachment,
     sliderItemHoverBackgroundImageRepeat,
-    sliderItemHoverBackgroundImageSize
+    sliderItemHoverBackgroundImageSize,
     /** End slider Item Background */
+    sliderItemOverlaySwitcher,
+    sliderItemOverlayType,
+    sliderItemOverlayClassicColor,
+    sliderItemOverlayGradientColor,
+    sliderItemOverlayCustomGradientSwitcher,
+    sliderItemOverlayCustomGradientInputValue,
+    sliderItemOverlayOpacity
   } = attributes2;
   const getSliderItemBackgroundNormalStyles = (device) => {
     const bgType = sliderItemNormalBackgroundType;
@@ -358,7 +393,26 @@ var generateFlexiContentItemStyle = (attributes2) => {
             }
         }
     `;
-  return `${flexiContentItemCSS}`.replace(/\s+/g, " ").trim();
+  let sliderItemOverlayCSS = "";
+  if (sliderItemOverlaySwitcher) {
+    const overlayColor = sliderItemOverlayType === "gradient" ? sliderItemOverlayGradientColor : sliderItemOverlayClassicColor;
+    const overlayBackground = sliderItemOverlayType === "gradient" && sliderItemOverlayCustomGradientSwitcher && sliderItemOverlayCustomGradientInputValue ? sliderItemOverlayCustomGradientInputValue : overlayColor;
+    sliderItemOverlayCSS = `
+        .${blockId}.flexi-content-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: ${overlayBackground || "transparent"};
+            opacity: ${sliderItemOverlayOpacity ?? 0.5};
+            z-index: 1;
+            pointer-events: none;
+        }
+        .${blockId}.flexi-content-item > * {
+            position: relative;
+            z-index: 2;
+        }`;
+  }
+  return `${flexiContentItemCSS}${sliderItemOverlayCSS}`.replace(/\s+/g, " ").trim();
 };
 var styling_default = generateFlexiContentItemStyle;
 
