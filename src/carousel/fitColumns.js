@@ -102,6 +102,9 @@ export const fitBreakpoints = (
  * spare slides for the cards effect. With fewer it logs a warning on every
  * resize and reorders the slides it has.
  *
+ * The slides must also divide evenly by the step. Swiper fills an uneven last
+ * group with blank slides, which show as missing cards.
+ *
  * @param {*}       columns                 slidesPerView of the breakpoint.
  * @param {number}  slideCount              Number of slides in the carousel.
  * @param {Object}  settings                Swiper settings.
@@ -123,12 +126,13 @@ export const canLoop = (
 	if ( centeredSlides && shown % 2 === 0 ) {
 		shown += 1;
 	}
-	const spare = Math.max( effect === 'cards' ? 2 : 1, slidesPerGroup || 1 );
-	return slideCount >= shown + spare;
+	const step = slidesPerGroup || 1;
+	const spare = Math.max( effect === 'cards' ? 2 : 1, step );
+	return slideCount >= shown + spare && slideCount % step === 0;
 };
 
 /**
- * Turn loop off on the breakpoints that lack the slides for it. Rewind takes
+ * Turn loop off on the breakpoints whose slides do not allow it. Rewind takes
  * its place there, so a carousel that can still slide wraps around.
  *
  * @param {Object} breakpoints Swiper breakpoints keyed by min-width.
@@ -149,6 +153,31 @@ export const fitLoop = ( breakpoints, settings, slideCount ) => {
 			return [ key, { ...breakpoint, loop, rewind: ! loop } ];
 		} )
 	);
+};
+
+/**
+ * Let a swipe go around only from the page it started on. Swiper checks for
+ * the end when the finger lifts, so with rewind a long swipe towards the last
+ * page reaches the end and jumps to the first page past it.
+ *
+ * @param {Object} swiper The Swiper instance.
+ */
+export const keepSwipeInOrder = ( swiper ) => {
+	let edges = {};
+	swiper.on( 'touchStart', () => {
+		edges = { next: swiper.isEnd, prev: swiper.isBeginning };
+	} );
+	// Swiper emits this before it picks the slide to go to.
+	swiper.on( 'touchEnd', () => {
+		const { params } = swiper;
+		if ( ! params.rewind || edges[ swiper.swipeDirection ] ) {
+			return;
+		}
+		params.rewind = false;
+		Promise.resolve().then( () => {
+			params.rewind = true;
+		} );
+	} );
 };
 
 /**
@@ -344,6 +373,8 @@ const createFittedSwiper = (
 		breakpoints: fit(),
 	} );
 
+	keepSwipeInOrder( swiper );
+
 	if ( isVertical ) {
 		// Web fonts can change the card heights after the first measure.
 		view.document.fonts?.ready.then( () => {
@@ -386,15 +417,26 @@ const createFittedSwiper = (
 			if ( ! current ) {
 				return;
 			}
-			[ 'slidesPerView', 'loop', 'rewind' ].forEach( ( param ) => {
-				if ( current[ param ] !== fitted[ key ][ param ] ) {
-					current[ param ] = fitted[ key ][ param ];
-					changed = true;
+			[ 'slidesPerView', 'slidesPerGroup', 'loop', 'rewind' ].forEach(
+				( param ) => {
+					if ( current[ param ] !== fitted[ key ][ param ] ) {
+						current[ param ] = fitted[ key ][ param ];
+						changed = true;
+					}
 				}
-			} );
+			);
 		} );
 		if ( changed ) {
 			swiper.currentBreakpoint = undefined;
+		}
+		// Swiper turns loop off before it puts the slides back in order, and
+		// then leaves them as they are. Do it while loop is still on.
+		if (
+			swiper.params.loop &&
+			element.offsetWidth &&
+			activeBreakpoint( fitted, view.innerWidth ).loop === false
+		) {
+			swiper.loopDestroy();
 		}
 	} );
 
