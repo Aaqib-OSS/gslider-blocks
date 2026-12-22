@@ -376,6 +376,8 @@ const useEditorSlider = ( {
 					? {
 							prevEl: prevRef.current,
 							nextEl: nextRef.current,
+							// Our stylesheet draws the default arrow.
+							addIcons: false,
 					  }
 					: false,
 				// Pagination styles drawn on top of Swiper's types (paginationStyles.js).

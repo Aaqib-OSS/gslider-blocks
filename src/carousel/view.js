@@ -20,6 +20,7 @@ import { bindThumbStrip } from './thumbStrip';
 import { ARROW_OFFSET_PROPERTY, watchArrowOffset } from './arrowPosition';
 import initPlayPause from './playPause';
 import initFocusHold from './focusHold';
+import resolveControls from './controls';
 
 /**
  * Initialize the carousels of one dynamic block on the page. Call it once the
@@ -57,6 +58,8 @@ const initCarousels = ( wrapperSelector, { imageSelector } = {} ) => {
 					applyReducedMotionSwiperSettings( settings );
 					applyPaginationStyle( settings );
 					applyAdaptiveHeight( settings, prefersReducedMotion() );
+
+					resolveControls( settings, sliderContainer );
 
 					if (
 						sliderContainer.classList.contains(
@@ -179,6 +182,7 @@ const initCarousels = ( wrapperSelector, { imageSelector } = {} ) => {
 						// A constructor that fits the column count to the container,
 						// also used when reduced motion re-creates the carousel.
 						const FittedSwiper = function ( element, options ) {
+							resolveControls( options, sliderContainer );
 							const fitted = createFittedSwiper(
 								Swiper,
 								element,

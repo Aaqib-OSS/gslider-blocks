@@ -172,7 +172,8 @@ if ( ! class_exists( SwiperSettingsBuilder::class, false ) ) {
 
             $nav_enabled_data        = $context['navigation_enabled_data'];
             $pagination_enabled_data = $context['pagination_enabled_data'];
-            $block_id                = $context['block_id'];
+            // Patterns and old posts can carry no block ID; a selector must not start with ". " then.
+            $scope                   = '' !== $context['block_id'] ? '.' . $context['block_id'] . ' ' : '';
             $is_spotlight            = ! empty( $context['enable_spotlight'] );
 
             $swiper_config = array(
@@ -217,14 +218,18 @@ if ( ! class_exists( SwiperSettingsBuilder::class, false ) ) {
                     'onlyInViewport' => true,
                     'pageUpDown'     => false,
                 ) : false,
+                // Swiper 14 injects its own arrow icon unless `addIcons` is off.
+                // Our stylesheet draws the default arrow, sized by the saved
+                // `font-size` on `::after`, so the injected icon stays off.
                 'navigation'     => array(
-                    'enabled' => $context['any_navigation_enabled'],
-                    'nextEl'  => '.' . $block_id . ' .swiper-button-next',
-                    'prevEl'  => '.' . $block_id . ' .swiper-button-prev',
+                    'enabled'  => $context['any_navigation_enabled'],
+                    'nextEl'   => $scope . '.swiper-button-next',
+                    'prevEl'   => $scope . '.swiper-button-prev',
+                    'addIcons' => false,
                 ),
                 'pagination'     => array(
                     'enabled'        => $context['any_pagination_enabled'],
-                    'el'             => '.' . $block_id . ' .' . $pagination_class,
+                    'el'             => $scope . '.' . $pagination_class,
                     'type'           => $pagination_type,
                     'dynamicBullets' => 'bullets' === $pagination_type ? $dynamic_bullets : false,
                     'clickable'      => true,
@@ -244,7 +249,7 @@ if ( ! class_exists( SwiperSettingsBuilder::class, false ) ) {
                 $swiper_config['pagination']['enabled'] = false;
                 $swiper_config['scrollbar']             = array(
                     'enabled'       => $context['any_pagination_enabled'],
-                    'el'            => '.' . $block_id . ' .' . self::SCROLLBAR_CLASS,
+                    'el'            => $scope . '.' . self::SCROLLBAR_CLASS,
                     'draggable'     => true,
                     'hide'          => false,
                     'snapOnRelease' => true,
