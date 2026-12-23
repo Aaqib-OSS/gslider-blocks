@@ -39,6 +39,44 @@ describe( 'Product Carousel per-device card parts', () => {
 		);
 	} );
 
+	it( 'shows the text quick view button where the image with the icon is off', () => {
+		const attributes = {
+			quickViewStyle: 'icon',
+			showQuickView: { Desktop: true, Tablet: true, Mobile: true },
+			showProductImage: { Desktop: true, Tablet: true, Mobile: false },
+		};
+		const display = ( value ) =>
+			`${ W } .gslider-product-carousel-actions > .gslider-product-carousel-quick-view-button { display: ${ value }; }`;
+
+		expect( buildCardDeviceStyles( attributes, 'Desktop', W ) ).toContain(
+			display( 'none' )
+		);
+		expect( buildCardDeviceStyles( attributes, 'Mobile', W ) ).toContain(
+			display( 'inline-block' )
+		);
+		expect(
+			buildCardDeviceStyles(
+				{
+					...attributes,
+					showQuickView: {
+						Desktop: true,
+						Tablet: true,
+						Mobile: false,
+					},
+				},
+				'Mobile',
+				W
+			)
+		).toContain( display( 'none' ) );
+		expect(
+			buildCardDeviceStyles(
+				{ ...attributes, quickViewStyle: 'text' },
+				'Mobile',
+				W
+			)
+		).not.toContain( '-actions > .gslider-product-carousel-quick' );
+	} );
+
 	it( 'adds no rule for a part shown on every device', () => {
 		const css = buildCardDeviceStyles(
 			{ showQuickView: { Desktop: true, Tablet: true, Mobile: true } },
@@ -63,5 +101,15 @@ describe( 'Product Carousel per-device card parts', () => {
 		expect( buildCardStyles( { productMetaColor: '' }, W ) ).not.toContain(
 			ACTIONS
 		);
+	} );
+
+	it( 'gives the sale price its own colour only when asked', () => {
+		const css = buildCardStyles( { productSalePriceColor: '#c92420' }, W );
+		expect( css ).toContain(
+			`${ W } .gslider-product-carousel-price ins { color: #c92420; }`
+		);
+		expect(
+			buildCardStyles( { ...presetStyles[ 'classic-card' ] }, W )
+		).not.toContain( '-price ins' );
 	} );
 } );

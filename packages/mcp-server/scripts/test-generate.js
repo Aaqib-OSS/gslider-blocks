@@ -802,7 +802,7 @@ await rejects(
 );
 await rejects(
 	{ blockSlug: 'product-carousel', preset: 'neon' },
-	'Unknown preset "neon" for product-carousel. Presets: classic-card, minimal'
+	'Unknown preset "neon" for product-carousel. Presets: studio, classic-card, minimal'
 );
 await rejects(
 	{ blockSlug: 'product-carousel', source: 'everything' },
@@ -902,6 +902,21 @@ if (
 	fail(
 		`product-carousel validate did not name the unknown key: ${ productBadKey.content[ 0 ].text }`
 	);
+}
+
+// Without a preset the block gets the default one, as a new block in the editor.
+const productPlain = await generate( { blockSlug: 'product-carousel' } );
+const productDefaultPreset = productBundled.presets.find(
+	( item ) => item.isDefault
+);
+for ( const { label, value } of productDefaultPreset.attributes ) {
+	if (
+		JSON.stringify(
+			{ ...productDefaults, ...productPlain.attributes }[ label ]
+		) !== JSON.stringify( value )
+	) {
+		fail( `product-carousel without a preset misses ${ label }` );
+	}
 }
 
 // Every preset generates and validates; a preset's spacing reaches the styles.
