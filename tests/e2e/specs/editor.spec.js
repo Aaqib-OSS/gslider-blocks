@@ -146,6 +146,55 @@ test( 'a new testimonial has the spacing its settings show, a saved one keeps it
 	await expect( title( 0 ) ).not.toHaveCSS( 'margin-bottom', '12px' );
 } );
 
+test( 'a new base slider has the tablet padding its settings show, a saved one keeps its own', async ( {
+	page,
+} ) => {
+	// At this width the canvas uses the tablet spacing.
+	await page.setViewportSize( { width: 1280, height: 900 } );
+	// A post: a new page can open a list of patterns that covers the settings.
+	await openEditor( page, '/wp-admin/post-new.php' );
+
+	// A slider from before: it was saved without the default padding.
+	await page.evaluate( async () => {
+		const [ saved ] = await window.wp.apiFetch( {
+			path: '/wp/v2/pages?slug=base&context=edit&_fields=content',
+		} );
+		const { createBlock, parse } = window.wp.blocks;
+		const { insertBlocks, insertBlock } =
+			window.wp.data.dispatch( 'core/block-editor' );
+		insertBlocks( parse( saved.content.raw ), 0, '', false );
+		// Not selected, so its settings are not loaded.
+		insertBlock( createBlock( 'gslider-blocks/base' ), 1, '', false );
+	} );
+
+	const sliders = page
+		.frameLocator( 'iframe[name="editor-canvas"]' )
+		.locator( '[data-type="gslider-blocks/base"]' );
+	await expect( sliders ).toHaveCount( 2 );
+	const content = ( index ) =>
+		sliders
+			.nth( index )
+			.locator( '.gslider-content-inner-wrapper' )
+			.first();
+
+	await expect( content( 1 ) ).toHaveCSS( 'padding', '20px' );
+	await expect( content( 0 ) ).toHaveCSS( 'padding', '30px' );
+
+	// Loading the settings of the saved one changes nothing.
+	await page.evaluate( () => {
+		const { select, dispatch } = window.wp.data;
+		const [ saved ] = select( 'core/block-editor' ).getBlocks();
+		dispatch( 'core/block-editor' ).selectBlock( saved.clientId );
+		dispatch( 'core/edit-post' ).openGeneralSidebar( 'edit-post/block' );
+	} );
+	await expect(
+		page
+			.locator( '.block-editor-block-inspector' )
+			.getByRole( 'button', { name: 'Slider Items', exact: true } )
+	).toBeVisible();
+	await expect( content( 0 ) ).toHaveCSS( 'padding', '30px' );
+} );
+
 test( 'saved sliders and patterns are still valid', async ( { page } ) => {
 	await openEditor( page, '/wp-admin/post-new.php?post_type=page' );
 
