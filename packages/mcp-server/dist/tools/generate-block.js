@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { BLOCK_ID_PREFIX } from '../core/registry.js';
 import { attributeDefaults, loadBundledBlock, prepareBlock, registerCoreBlocksOnce, validationIssues, } from '../core/block-runtime.js';
 import { commentAttributes } from '../core/markup.js';
+import { attributeValueFaults, htmlFaults, styleScopeFaults, typeMatches, } from '../core/attribute-checks.js';
 export const GENERATABLE_SLUGS = [
     'base',
     'testimonial',
@@ -231,26 +232,6 @@ function deviceObject(value, fallback) {
         return { ...(fallback ?? {}), ...value };
     }
     return { Desktop: value, Tablet: value, Mobile: value };
-}
-function typeMatches(type, value) {
-    if (type === 'array') {
-        return Array.isArray(value);
-    }
-    if (type === 'object') {
-        return (value !== null &&
-            typeof value === 'object' &&
-            !Array.isArray(value));
-    }
-    if (type === 'boolean') {
-        return typeof value === 'boolean';
-    }
-    if (type === 'string') {
-        return typeof value === 'string';
-    }
-    if (type === 'number') {
-        return typeof value === 'number' && Number.isFinite(value);
-    }
-    return true;
 }
 function buildSlide(slug, slide, index, fallback) {
     const foreign = Object.keys(slide).filter((key) => !SLIDE_FIELDS[slug].includes(key));
@@ -583,9 +564,22 @@ function generate(input) {
         changed.showQuoteIcon === true) {
         throw new GeneratorInputError('Custom arrow icons and the quote icon need the editor icon set, which the generator does not load. Leave navigationArrowsIconSwitcher and showQuoteIcon off.');
     }
-    changed.blockStyle = bundled.styling({ ...defaults, ...changed });
+    const styling = (attributes) => bundled.styling({ ...defaults, ...attributes });
+    const valueFault = attributeValueFaults(schema, changed, styling)[0];
+    if (valueFault) {
+        throw new GeneratorInputError(valueFault);
+    }
+    changed.blockStyle = styling(changed);
+    const scopeFault = styleScopeFaults(String(changed.blockStyle), String(changed.blockId))[0];
+    if (scopeFault) {
+        throw new GeneratorInputError(scopeFault);
+    }
     const block = blocks.createBlock(schema.name, changed, isFlexi ? flexiItems : undefined);
     const markup = blocks.serialize([block]);
+    const markupFault = htmlFaults(markup)[0];
+    if (markupFault) {
+        throw new GeneratorInputError(`Generated markup: ${markupFault}.`);
+    }
     const parsed = blocks.parse(markup)[0];
     const issues = validationIssues(blocks, parsed);
     if (issues.length > 0) {

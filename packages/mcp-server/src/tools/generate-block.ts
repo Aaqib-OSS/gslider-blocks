@@ -9,6 +9,12 @@ import {
 	validationIssues,
 } from '../core/block-runtime.js';
 import { commentAttributes } from '../core/markup.js';
+import {
+	attributeValueFaults,
+	htmlFaults,
+	styleScopeFaults,
+	typeMatches,
+} from '../core/attribute-checks.js';
 
 export const GENERATABLE_SLUGS = [
 	'base',
@@ -271,29 +277,6 @@ function deviceObject< T >(
 		return { ...( fallback ?? {} ), ...( value as Record< string, T > ) };
 	}
 	return { Desktop: value as T, Tablet: value as T, Mobile: value as T };
-}
-
-function typeMatches( type: string, value: unknown ): boolean {
-	if ( type === 'array' ) {
-		return Array.isArray( value );
-	}
-	if ( type === 'object' ) {
-		return (
-			value !== null &&
-			typeof value === 'object' &&
-			! Array.isArray( value )
-		);
-	}
-	if ( type === 'boolean' ) {
-		return typeof value === 'boolean';
-	}
-	if ( type === 'string' ) {
-		return typeof value === 'string';
-	}
-	if ( type === 'number' ) {
-		return typeof value === 'number' && Number.isFinite( value );
-	}
-	return true;
 }
 
 function buildSlide(
@@ -782,13 +765,31 @@ function generate( input: GenerateInput ) {
 		);
 	}
 
-	changed.blockStyle = bundled.styling( { ...defaults, ...changed } );
+	const styling = ( attributes: Record< string, unknown > ) =>
+		bundled.styling( { ...defaults, ...attributes } );
+	const valueFault = attributeValueFaults( schema, changed, styling )[ 0 ];
+	if ( valueFault ) {
+		throw new GeneratorInputError( valueFault );
+	}
+
+	changed.blockStyle = styling( changed );
+	const scopeFault = styleScopeFaults(
+		String( changed.blockStyle ),
+		String( changed.blockId )
+	)[ 0 ];
+	if ( scopeFault ) {
+		throw new GeneratorInputError( scopeFault );
+	}
 	const block = blocks.createBlock(
 		schema.name,
 		changed,
 		isFlexi ? flexiItems : undefined
 	);
 	const markup = blocks.serialize( [ block ] );
+	const markupFault = htmlFaults( markup )[ 0 ];
+	if ( markupFault ) {
+		throw new GeneratorInputError( `Generated markup: ${ markupFault }.` );
+	}
 	const parsed = blocks.parse( markup )[ 0 ];
 	const issues = validationIssues( blocks, parsed );
 	if ( issues.length > 0 ) {
