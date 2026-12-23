@@ -347,3 +347,114 @@ test( 'undo takes back a style change in every block', async ( { page } ) => {
 	}
 	expect( kept, 'blocks that keep the change' ).toEqual( [] );
 } );
+
+test( 'the font control shows the stored font, the color control the right labels', async ( {
+	page,
+} ) => {
+	await openEditor( page, '/wp-admin/post-new.php' );
+	await page.evaluate( () => {
+		const { createBlock } = window.wp.blocks;
+		const { dispatch } = window.wp.data;
+		dispatch( 'core/block-editor' ).insertBlock(
+			createBlock( 'gslider-blocks/post-carousel' )
+		);
+		dispatch( 'core/edit-post' ).openGeneralSidebar( 'edit-post/block' );
+	} );
+	const attribute = ( name ) =>
+		page.evaluate(
+			( key ) =>
+				window.wp.data.select( 'core/block-editor' ).getSelectedBlock()
+					?.attributes[ key ],
+			name
+		);
+	const settings = page.locator( '.block-editor-block-inspector' );
+	const panel = ( name ) =>
+		settings.getByRole( 'button', { name, exact: true } );
+	await expect
+		.poll( () => attribute( 'blockStyle' ), 'the block is ready' )
+		.toBeTruthy();
+	await settings.getByRole( 'tab', { name: 'Style' } ).click();
+
+	// The Title panel colors text, so it brings its own labels
+	const labels = settings.locator(
+		'.gslider-bg-tab-panel .components-base-control__label'
+	);
+	const hover = settings
+		.locator( '.gslider-bg-tab-panel' )
+		.getByRole( 'tab', {
+			name: 'Hover',
+		} );
+	await panel( 'Title' ).click();
+	await expect( labels ).toHaveText( [ 'Color Type', 'Color' ] );
+	await hover.click();
+	await expect( labels ).toHaveText( [ 'Color Type', 'Hover Color' ] );
+
+	const family = page.locator( '.gslider-setting-typography-family' );
+	const pick = async ( name ) => {
+		await family.locator( 'input' ).first().fill( name );
+		await family.getByRole( 'option', { name, exact: true } ).click();
+	};
+	await settings.locator( '.gslider-setting-typography button' ).click();
+	await pick( 'Roboto' );
+	await expect( family ).toContainText( 'Roboto' );
+	expect( await attribute( 'postTitleFontFamily' ) ).toBe( 'Roboto' );
+	await page.evaluate( () =>
+		window.wp.data.dispatch( 'core/editor' ).undo()
+	);
+	await expect( family ).toContainText( 'Default' );
+	expect( await attribute( 'postTitleFontFamily' ) ).toBe( '' );
+
+	await pick( 'Lato' );
+	await expect.poll( () => attribute( 'blockStyle' ) ).toContain( 'Lato' );
+	// Lato has no 600, the weight a new title has: it stays in the list
+	const weights = page
+		.locator( '.gslider-setting-typography-popup .gslider-select-control' )
+		.filter( { hasText: 'Weight' } )
+		.locator( 'option' );
+	await expect( weights ).toHaveText( [
+		'Default',
+		'600',
+		'100',
+		'300',
+		'400',
+		'700',
+		'900',
+	] );
+
+	// A preset can bring fonts that are not in the list
+	const stack = 'Georgia, "Times New Roman", serif';
+	await page.evaluate( ( postTitleFontFamily ) => {
+		const { dispatch, select } = window.wp.data;
+		dispatch( 'core/block-editor' ).updateBlockAttributes(
+			select( 'core/block-editor' ).getSelectedBlockClientId(),
+			{ postTitleFontFamily }
+		);
+	}, stack );
+	await expect( family ).toContainText( stack );
+	await expect( weights ).toHaveText( [
+		'Default',
+		'100',
+		'200',
+		'300',
+		'400',
+		'500',
+		'600',
+		'700',
+		'800',
+		'900',
+	] );
+	expect( await attribute( 'postTitleFontFamily' ) ).toBe( stack );
+	await pick( 'Default' );
+	expect( await attribute( 'postTitleFontFamily' ) ).toBe( '' );
+	await expect
+		.poll( () => attribute( 'blockStyle' ) )
+		.not.toMatch( /Lato|Georgia|font-family:\s*Default/ );
+	await settings.locator( '.gslider-setting-typography button' ).click();
+
+	// Everywhere else both tabs name the color alike
+	await panel( 'Title' ).click();
+	await panel( 'Navigation' ).click();
+	await expect( labels ).toHaveText( [ 'Background Type', 'Color' ] );
+	await hover.click();
+	await expect( labels ).toHaveText( [ 'Background Type', 'Color' ] );
+} );
