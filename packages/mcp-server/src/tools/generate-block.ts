@@ -3,9 +3,11 @@ import { z } from 'zod';
 import { BLOCK_ID_PREFIX, type SupportedBlockSlug } from '../core/registry.js';
 import {
 	attributeDefaults,
+	iconLibrary,
 	loadBundledBlock,
 	prepareBlock,
 	registerCoreBlocksOnce,
+	storedIconMarkup,
 	validationIssues,
 } from '../core/block-runtime.js';
 import { commentAttributes } from '../core/markup.js';
@@ -219,6 +221,48 @@ type SlideInput = z.infer< typeof slideSchema >;
 type DeviceValue< T > = T | { Desktop?: T; Tablet?: T; Mobile?: T };
 
 export class GeneratorInputError extends Error {}
+
+/** Attributes that hold the name of an icon. */
+const ICON_ATTRIBUTES = [
+	'navigationArrowsIconLeft',
+	'navigationArrowsIconRight',
+	'quoteIcon',
+	'readMoreButtonIcon',
+	'cursorFollowerLeftIcon',
+	'cursorFollowerRightIcon',
+];
+
+/**
+ * Checks the picked icons, and returns the markup the dynamic blocks store.
+ *
+ * A static block prints its icons in save(). A dynamic block keeps the markup
+ * of an icon in `<attribute>Html`, which the editor fills when an icon is
+ * picked and the server prints. Markup that the caller passed is kept.
+ * @param changed  Attributes that differ from the defaults.
+ * @param defaults Default attributes of the block.
+ */
+function iconMarkup(
+	changed: Record< string, unknown >,
+	defaults: Record< string, unknown >
+): Record< string, string > {
+	const markup: Record< string, string > = {};
+	for ( const key of ICON_ATTRIBUTES ) {
+		const name = changed[ key ];
+		if ( typeof name !== 'string' || name === '' ) {
+			continue;
+		}
+		if ( ! Object.hasOwn( iconLibrary(), name ) ) {
+			throw new GeneratorInputError(
+				`${ key }: "${ name }" is not in the icon library. Use a Font Awesome name such as "arrow-left", "chevron-right" or "quote-left".`
+			);
+		}
+		const markupKey = `${ key }Html`;
+		if ( markupKey in defaults && ! changed[ markupKey ] ) {
+			markup[ markupKey ] = storedIconMarkup( name );
+		}
+	}
+	return markup;
+}
 
 export const generateBlockToolDefinition = {
 	name: 'gslider_generate_block',
@@ -756,14 +800,7 @@ function generate( input: GenerateInput ) {
 
 	Object.assign( changed, overrides );
 
-	if (
-		changed.navigationArrowsIconSwitcher === true ||
-		changed.showQuoteIcon === true
-	) {
-		throw new GeneratorInputError(
-			'Custom arrow icons and the quote icon need the editor icon set, which the generator does not load. Leave navigationArrowsIconSwitcher and showQuoteIcon off.'
-		);
-	}
+	Object.assign( changed, iconMarkup( changed, defaults ) );
 
 	const styling = ( attributes: Record< string, unknown > ) =>
 		bundled.styling( { ...defaults, ...attributes } );

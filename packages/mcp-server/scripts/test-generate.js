@@ -1,4 +1,5 @@
 /* eslint-disable no-console */
+import { readFileSync } from 'fs';
 import { isDeepStrictEqual } from 'util';
 import { handleGenerateBlock } from '../dist/tools/generate-block.js';
 import { handleValidateBlock } from '../dist/tools/validate-block.js';
@@ -1469,6 +1470,99 @@ await generate( {
 	},
 } );
 console.log( 'ok ordinary URLs, colours, gradients and text are accepted' );
+
+// Icons are drawn from the editor's library, and markup that has them is valid
+const drawings = JSON.parse(
+	readFileSync(
+		new URL(
+			'../../../assets/icon-library/font-awesome.json',
+			import.meta.url
+		),
+		'utf8'
+	)
+);
+const drawingOf = ( name ) => drawings[ name ].svg.solid.path;
+const customArrows = {
+	navigationArrowsIconSwitcher: true,
+	navigationArrowsIconLeft: 'chevron-left',
+};
+for ( const slug of [ ...slugs, 'flexi-content' ] ) {
+	const attributes = { ...customArrows };
+	const expectedIcons = [ 'chevron-left', 'arrow-right' ];
+	if ( slug === 'testimonial' ) {
+		attributes.showQuoteIcon = true;
+		expectedIcons.push( 'quote-left' );
+	}
+	const slide =
+		slug === 'flexi-content'
+			? { blocks: [ { type: 'paragraph', text: 'A' } ] }
+			: slideFor( slug );
+	const { markup } = await generate( {
+		blockSlug: slug,
+		slides: [ slide, slide ],
+		attributes,
+	} );
+	for ( const icon of expectedIcons ) {
+		if ( ! markup.includes( `<path d="${ drawingOf( icon ) }"` ) ) {
+			fail( `${ slug }: ${ icon } is not in the markup` );
+		}
+	}
+	const report = await handleValidateBlock( { markup } );
+	if ( report.isError ) {
+		fail(
+			`${ slug } with icons is refused: ${ report.content[ 0 ].text }`
+		);
+	}
+}
+for ( const slug of [ 'post-carousel', 'product-carousel' ] ) {
+	const { attributes } = await generate( {
+		blockSlug: slug,
+		attributes: customArrows,
+	} );
+	if (
+		! attributes.navigationArrowsIconLeftHtml?.includes(
+			drawingOf( 'chevron-left' )
+		)
+	) {
+		fail( `${ slug }: the markup of the picked arrow is not stored` );
+	}
+}
+// Stored as the editor writes it, the icons it draws itself included, and
+// never in place of markup the caller passed
+const own = '<svg viewBox="0 0 1 1"><path d="M0 0h1v1z"></path></svg>';
+const { attributes: storedIcons } = await generate( {
+	blockSlug: 'post-carousel',
+	attributes: {
+		navigationArrowsIconLeft: 'align-justify',
+		navigationArrowsIconRight: 'chevron-right',
+		readMoreButtonIcon: 'chevron-left',
+		readMoreButtonIconHtml: own,
+	},
+} );
+for ( const [ key, expected ] of Object.entries( {
+	navigationArrowsIconLeftHtml:
+		'<svg width="18" height="12" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M0 0H18V2H0V0ZM0 5.00001H18V7.00001H0V5.00001ZM0 10H18V12H0V10Z"></path></svg>',
+	navigationArrowsIconRightHtml: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="${ drawingOf(
+		'chevron-right'
+	) }"></path></svg>`,
+	readMoreButtonIconHtml: own,
+} ) ) {
+	if ( storedIcons[ key ] !== expected ) {
+		fail( `${ key }: ${ storedIcons[ key ] }` );
+	}
+}
+await rejects(
+	{
+		blockSlug: 'base',
+		slides: [ { title: 'A' } ],
+		attributes: {
+			...customArrows,
+			navigationArrowsIconLeft: 'no-such-icon',
+		},
+	},
+	'is not in the icon library'
+);
+console.log( 'ok custom arrows and the quote icon are drawn and valid' );
 
 if ( failed ) {
 	process.exit( 1 );
