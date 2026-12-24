@@ -1825,6 +1825,15 @@ $pagination: ".swiper-pagination-product-carousel";
 		border-radius: 999px;
 	}
 
+	/* The button reaches the edge of the card. On a device that hides it
+	   (buildCardStyles), the text keeps a space of its own there. */
+	.gslider-product-carousel-body::after {
+		content: "";
+		display: var(--gslider-pc-no-button, none);
+		flex: none;
+		height: 12px;
+	}
+
 	.gslider-product-carousel-actions {
 		padding-top: 16px;
 	}
