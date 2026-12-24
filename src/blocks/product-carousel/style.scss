@@ -1622,6 +1622,14 @@ $pagination: ".swiper-pagination-product-carousel";
 	}
 }
 
+/*
+ * Runway's arrows, near the middle of the photo: one or two lines of text
+ * (41px or 61px) stand under it.
+ */
+#{$wrapper}:where(.is-preset-runway.center:not(.is-direction-vertical, .has-thumb-strip, .is-theme-card)) {
+	--swiper-navigation-top-offset: calc(50% - 23px);
+}
+
 [dir="rtl"] #{$wrapper}.is-preset-runway .gslider-product-carousel-actions > .button::before,
 [dir="rtl"] #{$wrapper}.is-preset-journal .gslider-product-carousel-actions > .button::before {
 	transform: scaleX(-1);

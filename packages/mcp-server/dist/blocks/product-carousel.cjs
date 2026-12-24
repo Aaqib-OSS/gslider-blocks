@@ -5199,16 +5199,17 @@ var runwayStyles = {
   productImageRatio: "2/3",
   productImageBorderRadiusDesktop: emptyBox,
   imageHoverZoom: "zoom-in",
-  /* The bar over the bottom of the photo. */
+  /* The bar over the bottom of the photo: dark, so it does not look like the
+     photo ends early on a white page. */
   actionsOverImageStyle: "panel",
   actionsOverImageMotion: "slide",
   showQuickView: allDevices(false),
   quickViewStyle: "text",
   productButtonFontWeight: "500",
-  productButtonColor: "#15171a",
+  productButtonColor: "#ffffff",
   productButtonColorHover: "#ffffff",
-  productButtonBackgroundColor: "#ffffff",
-  productButtonBackgroundColorHover: "#15171a",
+  productButtonBackgroundColor: "#15171a",
+  productButtonBackgroundColorHover: "#3a3f45",
   productButtonPaddingDesktop: {
     top: "16",
     right: "14",
