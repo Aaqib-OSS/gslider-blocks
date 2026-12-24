@@ -82,6 +82,7 @@ export const baseStyles = {
 	showSaleCountdown: allDevices( false ),
 	showQuickView: allDevices( false ),
 	quickViewStyle: 'text',
+	showQuantity: allDevices( false ),
 	showCategoryLabel: allDevices( false ),
 	showProductSku: allDevices( false ),
 	showProductBrand: allDevices( false ),
