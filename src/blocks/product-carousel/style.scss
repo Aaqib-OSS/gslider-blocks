@@ -1536,7 +1536,7 @@ $pagination: ".swiper-pagination-product-carousel";
 
 /*
  * Studio preset: badges and the quick view icon line up with the margin of
- * the floating button.
+ * the floating button. The space under the text keeps the dots off the price.
  */
 #{$wrapper}.is-preset-studio {
 	--gslider-pc-image-inset: 12px;
@@ -1544,6 +1544,45 @@ $pagination: ".swiper-pagination-product-carousel";
 	.gslider-product-carousel-image .gslider-product-carousel-out-of-stock,
 	.gslider-product-carousel-badge {
 		border-radius: 999px;
+	}
+
+	.gslider-product-carousel-body {
+		padding-bottom: 8px;
+	}
+}
+
+/*
+ * Studio's arrows and dots. No stronger than the arrow and pagination
+ * settings, which come later in the page and win.
+ */
+#{$wrapper}:where(.is-preset-studio) {
+
+	&:where(:not(.outside)) {
+		--swiper-navigation-sides-offset: 14px;
+	}
+
+	/* The middle of the photo: three lines of text (88px) stand under it. */
+	&:where(.center:not(.is-direction-vertical, .has-thumb-strip, .is-theme-card)) {
+		--swiper-navigation-top-offset: calc(50% - 44px);
+	}
+
+	.swiper-button-prev,
+	.swiper-button-next {
+		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 6px 18px -4px rgba(15, 23, 42, 0.25);
+	}
+
+	/* Small pale dots; the current one is dark and longer. */
+	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet {
+		width: 6px;
+		height: 6px;
+		border-radius: 3px;
+		opacity: 0.4;
+		transform: none;
+	}
+
+	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet-active {
+		width: 22px;
+		opacity: 1;
 	}
 }
 

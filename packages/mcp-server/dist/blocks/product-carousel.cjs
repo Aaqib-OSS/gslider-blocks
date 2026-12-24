@@ -5065,6 +5065,12 @@ var studioStyles = {
   carouselPerColumn: { Desktop: 4, Tablet: 2, Mobile: 1 },
   carouselPerColumnGap: { Desktop: 20, Tablet: 16, Mobile: 12 },
   peekNextProduct: { Desktop: false, Tablet: true, Mobile: true },
+  /* White arrows on the photos, so the row is as wide as the page's text. */
+  navigationArrowPositionType: "inside",
+  navigationArrowColor: "#15171a",
+  navigationArrowColorHover: "#ffffff",
+  navigationArrowNormalClassicColor: "#ffffff",
+  navigationArrowHoverClassicColor: "#15171a",
   /* Photo: 3:4, from a size large enough for it, so it is not blurred. */
   productImageSize: "woocommerce_single",
   productImageRatio: "3/4",
@@ -5098,7 +5104,8 @@ var studioStyles = {
   /* Text in the colour of the page. */
   productNameColor: "inherit",
   productNameColorHover: "inherit",
-  productPriceFontSize: allDevices("16"),
+  /* Lighter than the name, which is read first. */
+  productPriceFontWeight: "500",
   productPriceColor: "inherit",
   productRegularPriceColor: "color-mix(in srgb, currentcolor 75%, transparent)",
   productSalePriceColor: "color-mix(in srgb, #d92b26 70%, currentcolor)",

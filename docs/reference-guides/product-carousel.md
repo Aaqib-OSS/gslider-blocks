@@ -157,7 +157,7 @@ The patterns name their preset (`presetStyle`) and have no `blockId`. On insert,
 ## Markup
 
 ```html
-<div class="gslider-product-carousel-wrapper gslider-product-carousel-{id} woocommerce is-preset-studio is-mode-carousel outside center …"
+<div class="gslider-product-carousel-wrapper gslider-product-carousel-{id} woocommerce is-preset-studio is-mode-carousel inside center …"
      data-swiper-settings="{…}">
   <div class="swiper" role="region" aria-label="On sale products">
     <button class="gslider-play-pause">…</button>            <!-- with autoplay or the marquee -->
@@ -172,7 +172,7 @@ The patterns name their preset (`presetStyle`) and have no `blockId`. On insert,
       </div>
     </div>
   </div>
-  <div class="gslider-navigation-default-icon-wrapper outside center">…arrows…</div>
+  <div class="gslider-navigation-default-icon-wrapper inside center">…arrows…</div>
   <div class="swiper-pagination swiper-pagination-product-carousel"></div>
 </div>
 ```
