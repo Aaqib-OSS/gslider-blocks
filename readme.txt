@@ -217,13 +217,15 @@ The plugin does not track usage or send any data about the site.
 
 1. All 8 blocks: Post Carousel, Product Carousel, Testimonial, Base Slider, Flexi Content, Image Slider, Logo Carousel, and News Ticker.
 2. Post Carousel: show posts, pages, or any custom post type, with 13 ready-made presets.
-3. Product Carousel: show WooCommerce products with price, rating, sale badge, and Add to cart.
-4. Base Slider: a full-width hero slide with a title, text, and a button.
-5. Testimonial: customer reviews with star ratings and author photos.
-6. Image Slider with captions, and Logo Carousel.
-7. Card presets of the Post Carousel in the block editor.
-8. Set the number of columns for desktop, tablet, and mobile.
-9. Style settings: the typography of a slide title in the block editor.
+3. Six of the 13 Post Carousel presets: Cinematic Hero, Overlay Grid, Editorial Split, Newsroom Stage, Coverflow, and Minimal Typographic.
+4. Product Carousel: show WooCommerce products with price, rating, sale badge, and Add to cart.
+5. Six of the 13 Product Carousel presets: Lookbook, Noir, Market, Candy, Big Sale, and Mosaic.
+6. Base Slider: a full-width hero slide with a title, text, and a button.
+7. Testimonial: customer reviews with star ratings and author photos.
+8. Image Slider with captions, and Logo Carousel.
+9. Card presets of the Post Carousel in the block editor.
+10. Set the number of columns for desktop, tablet, and mobile.
+11. Style settings: the typography of a slide title in the block editor.
 
 == Changelog ==
 
