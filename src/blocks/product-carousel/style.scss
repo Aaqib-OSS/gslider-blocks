@@ -1734,6 +1734,16 @@ $pagination: ".swiper-pagination-product-carousel";
 
 	> .swiper-pagination-progressbar.swiper-pagination-horizontal {
 		top: calc(100% + 20px);
+
+		/* As wide as the photos: without the room beside them for the arrows. */
+		box-sizing: border-box;
+		padding-inline: inherit;
+		background-clip: content-box;
+
+		> .swiper-pagination-progressbar-fill {
+			display: block;
+			position: relative;
+		}
 	}
 
 	.gslider-product-carousel-body {
