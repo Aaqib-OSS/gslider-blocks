@@ -51,6 +51,9 @@
   <a href="docs/how-to-guides/mcp-server-ai-workflows.md">
     <img src="https://img.shields.io/badge/MCP-Ready-9cf.svg?logo=modelcontextprotocol" alt="MCP Compatible">
   </a>
+  <a href="https://www.npmjs.com/package/@gslider/mcp-server">
+    <img src="https://img.shields.io/npm/v/@gslider/mcp-server.svg?logo=npm&label=MCP%20on%20npm&color=cb3837" alt="MCP server on npm">
+  </a>
 </p>
 
 <p align="center">
@@ -133,7 +136,7 @@ Looking to extend GSlider Blocks, connect with AI coding assistants, or build mo
 
 | Guide | Description |
 | :--- | :--- |
-| 🤖 **[MCP Server & AI Assistant Guide](docs/how-to-guides/mcp-server-ai-workflows.md)** | Connect GSlider to **Claude Desktop**, **Cursor**, **Antigravity**, **ChatGPT**, and **Windsurf** with $0 cloud cost. |
+| 🤖 **[MCP Server & AI Assistant Guide](docs/how-to-guides/mcp-server-ai-workflows.md)** | Connect GSlider to **Claude Desktop**, **Cursor**, **Antigravity**, **ChatGPT**, and **Windsurf** with $0 cloud cost. Run it with `npx -y @gslider/mcp-server` ([npm package](https://www.npmjs.com/package/@gslider/mcp-server)). |
 | 🌐 **[Headless WordPress & REST API Guide](docs/how-to-guides/headless-rest-api.md)** | Consume `/wp-json/gslider/v1/blocks/<id>` in **Next.js 14/15 App Router**, **Astro**, and **Remix** with pre-parsed Swiper configs. |
 | 🏗️ **[System Architecture Guide](docs/explanations/architecture.md)** | Learn about the PSR-4 Singleton backend, dynamic CSS generation pipeline, and zero-invalidation deprecation system. |
 | 🎣 **[PHP Hooks & Filters Reference](docs/reference-guides/php-hooks.md)** | Complete reference of action hooks and filter hooks for customizing slider markup, styles, CSP nonces, and caches. |
