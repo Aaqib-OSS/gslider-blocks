@@ -171,8 +171,8 @@ The patterns name their preset (`presetStyle`) and have no `blockId`. On insert,
         </article>
       </div>
     </div>
+    <div class="gslider-navigation-default-icon-wrapper inside center">…arrows…</div>
   </div>
-  <div class="gslider-navigation-default-icon-wrapper inside center">…arrows…</div>
   <div class="swiper-pagination swiper-pagination-product-carousel"></div>
 </div>
 ```
