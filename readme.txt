@@ -9,7 +9,7 @@ License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/noruzzamans/gslider-blocks
 
-Post Carousel, News Ticker, Logo Carousel, Image Slider & Testimonial blocks for Gutenberg. Responsive, accessible & fully customizable.
+Post Carousel, Product Carousel for WooCommerce, News Ticker, Logo, Image & Testimonial sliders for Gutenberg. Responsive, accessible & customizable.
 
 == Description ==
 
@@ -84,7 +84,7 @@ Show posts, pages or any custom post type in a carousel, grid or ticker, straigh
 * Card details: featured image with fallback, category badges, author, absolute or relative date, reading time, comment count, excerpt, and Read More button
 * Transitions: Slide, Fade, Coverflow, Cube, Cards, and Flip, plus vertical direction, continuous marquee, and a desktop grid that turns into a carousel on phones
 * Thumbnail strip, autoplay progress line, and play/pause button
-* Google carousel structured data (ItemList and BlogPosting JSON-LD)
+* Structured data for search engines (ItemList and BlogPosting JSON-LD)
 * Converts from and to the core Latest Posts block, and from the core Query Loop
 * Right-to-left, reduced-motion, keyboard, and screen reader support
 
@@ -96,13 +96,17 @@ Show the latest headlines on one line, like a breaking-news bar.
 * Uses the same post query options as the Post Carousel
 
 **8. Product Carousel Block** (needs WooCommerce 9.8 or newer)
-Show WooCommerce products as a carousel of product cards, with every feature free.
+Show products from your WooCommerce store as a carousel of product cards, with every feature free.
 
-* Sources: latest, featured, on sale, best sellers, top rated, related, upsells, cross-sells, category, tag, brand or any product taxonomy, hand-picked, recently viewed, and the products in the cart
-* 13 presets, the theme's own product card, or variations as their own cards
-* Card parts: sale and stock badges, categories, description, rating, price with a sale countdown, SKU and details, quantity, variation choice, add to cart and Buy now, quick view, share, and an image lightbox or product video
-* Adds to the cart without a page reload, also on cached pages
-* Carousel, continuous marquee, or a desktop grid that turns into a carousel on phones; hide on chosen devices
+* 16 product sources: latest, featured, on sale, best sellers, top rated, related, upsells, cross-sells, category, tag, brand, any other product taxonomy, hand-picked, SKUs, recently viewed, and the products in the cart
+* Filters: categories, tags, attributes, brands, price range, stock status, product type, keyword, date, custom field, and author, plus exclusions
+* 13 presets: Studio, Runway, Lookbook, Big Sale, Spec, Market, Noir, Candy, Launch, Stage, Mosaic, Journal, and Ticker, or the theme's own product card
+* 6 ready-made shop sections: New Arrivals, On Sale Now, Best Sellers, Featured Product Hero, Related Products, and Shop by Price
+* Buying: Add to cart and Buy now, quantity, variation swatches or a select, variations as their own cards, and quick view
+* Card details: rating, price with a sale countdown, stock bar, SKU, brand, categories, description, and badges for sale, new, featured, best seller, top rated, and out of stock; drag the parts into any order
+* Images: a second image or zoom on hover, a lightbox with the gallery, and product videos
+* Adds to the cart without a page reload, also on cached pages, and updates the Mini-Cart
+* Carousel, continuous marquee, multiple rows, or a desktop grid that turns into a carousel on phones; hide on chosen devices
 * Converts from the WooCommerce Product Collection and product grid blocks, and back to Product Collection
 * Keyboard, screen reader, right-to-left and reduced-motion support
 
@@ -123,7 +127,7 @@ If you have any questions, please email us at **[gsliderblocks@gmail.com](mailto
 
 == Installation ==
 
-There are no prerequisites for installing **GSlider Blocks**. You can follow the steps below to complete the installation.
+There are no prerequisites for installing **GSlider Blocks**. Only the Product Carousel block needs another plugin, WooCommerce 9.8 or newer. You can follow the steps below to complete the installation.
 
 = Automatic Installation =
 1.  Go to `Plugins > Add New` screen from your WordPress website dashboard.
@@ -135,6 +139,10 @@ There are no prerequisites for installing **GSlider Blocks**. You can follow the
 = Does the plugin come for free? =
 
 Yes, it's completely free.
+
+= Do I need WooCommerce? =
+
+Only for the Product Carousel block, which needs WooCommerce 9.8 or newer. All other blocks work without it.
 
 = Can I customize the appearance of each slide individually? =
 
@@ -177,11 +185,11 @@ GSlider Blocks is 100% open-source software! We warmly welcome community contrib
 
 == AI Assistant & Developer Tooling ==
 
-GSlider Blocks provides an official, zero-cloud-cost Model Context Protocol (MCP) server for modern AI coding assistants (Claude Desktop, Cursor IDE, Antigravity, VS Code / Cline).
+GSlider Blocks has its own Model Context Protocol (MCP) server, which runs on your computer without cloud costs. It works with AI coding assistants that support MCP, such as Claude Desktop, Cursor, Antigravity, and Cline.
 
 Developers and designers can inspect block schemas, generate validated slider markup, and load starter design templates locally:
 
-* Official NPM Package: https://www.npmjs.com/package/@gslider/mcp-server
+* NPM Package: https://www.npmjs.com/package/@gslider/mcp-server
 * Instant NPX Runner: `npx -y @gslider/mcp-server`
 * MCP Developer Documentation: https://github.com/noruzzamans/gslider-blocks/tree/main/packages/mcp-server
 
@@ -198,6 +206,10 @@ This plugin bundles and uses the following open-source third-party libraries:
 * **Font Awesome Free SVG Icons** (v6.x)
   - Source: https://fontawesome.com/
   - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+== Trademarks ==
+
+GSlider Blocks is an independent plugin. It is not affiliated with, endorsed by, or sponsored by Automattic, WooCommerce, Google, or any other company named on this page. WooCommerce is a trademark of Automattic Inc. All other product names and trademarks belong to their owners and are used here only to say what the plugin works with.
 
 == External Services ==
 
@@ -218,7 +230,7 @@ The plugin does not track usage or send any data about the site.
 1. All 8 blocks: Post Carousel, Product Carousel, Testimonial, Base Slider, Flexi Content, Image Slider, Logo Carousel, and News Ticker.
 2. Post Carousel: show posts, pages, or any custom post type, with 13 ready-made presets.
 3. Six of the 13 Post Carousel presets: Cinematic Hero, Overlay Grid, Editorial Split, Newsroom Stage, Coverflow, and Minimal Typographic.
-4. Product Carousel: show WooCommerce products with price, rating, sale badge, and Add to cart.
+4. Product Carousel: show products from your WooCommerce store with price, rating, sale badge, and Add to cart.
 5. Six of the 13 Product Carousel presets: Lookbook, Noir, Market, Candy, Big Sale, and Mosaic.
 6. Base Slider: a full-width hero slide with a title, text, and a button.
 7. Testimonial: customer reviews with star ratings and author photos.
@@ -230,7 +242,7 @@ The plugin does not track usage or send any data about the site.
 == Changelog ==
 
 = 1.2.4 – December 24, 2026 =
-* New Block: Product Carousel shows WooCommerce products in a carousel. Every feature is free.
+* New Block: Product Carousel shows the products of your WooCommerce store in a carousel. Every feature is free.
 * Product Carousel sources: 16 product sources, including best sellers, top rated, related products, upsells, cross-sells, brands, SKUs, recently viewed products, and the products in the cart.
 * Product Carousel filters: categories, tags, attributes, brands, exclusions, product type, price range, stock status, keyword, date, custom field, and author, with any or all matching.
 * Product Carousel cards: Add to cart, Buy now, quantity, variation swatches, quick view, lightbox, a second image on hover, video, badges, a sale countdown, a stock bar, and drag-to-reorder card parts.
