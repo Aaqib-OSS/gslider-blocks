@@ -12,7 +12,7 @@ const SLIDERS = {
 	testimonial: { block: 'testimonial', shown: 1 },
 	'flexi-content': { block: 'flexi-content', shown: 1 },
 	'post-carousel': { block: 'post-carousel', shown: 2 },
-	'product-carousel': { block: 'product-carousel', shown: 2 },
+	'product-carousel': { block: 'product-carousel', shown: 3 },
 	'post-full-page-step': { block: 'post-carousel', shown: 2 },
 	'product-full-page-step': { block: 'product-carousel', shown: 2 },
 	'post-vertical': { block: 'post-carousel', isVertical: true },
