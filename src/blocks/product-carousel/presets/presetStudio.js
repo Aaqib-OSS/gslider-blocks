@@ -87,7 +87,7 @@ export const studioStyles = {
 	/* Add to cart, on the photo. */
 	productButtonFontSize: allDevices( '15' ),
 	productButtonBackgroundColor: '#15171a',
-	productButtonBackgroundColorHover: '#c92420',
+	productButtonBackgroundColorHover: '#3a3f45',
 	productButtonPaddingDesktop: {
 		top: '13',
 		right: '16',

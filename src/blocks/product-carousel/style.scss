@@ -239,6 +239,9 @@ $pagination: ".swiper-pagination-product-carousel";
 		position: relative;
 
 		img {
+
+			/* Some themes give every image of a page a shadow; the canvas has none. */
+			box-shadow: none;
 			display: block;
 			width: 100%;
 			height: auto;
@@ -375,12 +378,13 @@ $pagination: ".swiper-pagination-product-carousel";
 	.gslider-product-carousel-stock {
 		margin: 6px 0 0;
 
-		.stock {
+		// The class twice: a theme's editor styles space every paragraph out.
+		.stock.stock {
 			margin: 0 0 4px;
 		}
 
 		// WooCommerce's backorder note, printed without the stock text.
-		.gslider-product-carousel-backorder {
+		.gslider-product-carousel-backorder.gslider-product-carousel-backorder {
 			margin: 0 0 4px;
 			font-size: 0.875em;
 		}
@@ -2399,6 +2403,11 @@ $pagination: ".swiper-pagination-product-carousel";
 		&:hover,
 		&:focus-within {
 			color: #fff;
+
+			/* Themes give headings a colour of their own, dark on this dark card. */
+			.gslider-product-carousel-name {
+				color: inherit;
+			}
 		}
 	}
 
@@ -2423,8 +2432,9 @@ $pagination: ".swiper-pagination-product-carousel";
 		min-width: 0;
 		max-width: 100%;
 		min-height: 0;
-		padding: 3px 6px;
+		padding: 3px 5px;
 		border-radius: 0;
+		letter-spacing: -0.02em;
 		line-height: 1.25;
 		white-space: normal;
 	}

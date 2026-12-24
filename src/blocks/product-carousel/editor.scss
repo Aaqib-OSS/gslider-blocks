@@ -28,6 +28,15 @@
 	overflow: hidden;
 }
 
+/*
+ * WooCommerce gives its buttons this line height on the page, but its styles
+ * are not in the canvas: a theme's text line height would make them taller.
+ * No stronger than the button's own line height setting.
+ */
+.gslider-product-carousel-wrapper :where(.gslider-product-carousel-actions) .button {
+	line-height: 1;
+}
+
 /* The cards while their slider loads: not shown, but their images load. */
 .gslider-product-carousel-preload {
 	position: absolute;
