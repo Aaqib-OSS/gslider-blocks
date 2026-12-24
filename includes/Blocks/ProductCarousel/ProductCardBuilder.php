@@ -329,7 +329,9 @@ if ( ! class_exists( ProductCardBuilder::class, false ) ) {
             }
 
             // `first` and `last` mark the columns of WooCommerce's shop grid, which a carousel does not have.
-            $classes = array_diff( (array) wc_get_product_class( '', $product ), array( 'first', 'last' ) );
+            // Astra marks the post of a single page with `ast-article-single`, so a card in it would get
+            // the page's white background: light text in a dark section could not be read.
+            $classes = array_diff( (array) wc_get_product_class( '', $product ), array( 'first', 'last', 'ast-article-single' ) );
             $classes = array_merge( array( 'gslider-product-carousel-card' ), $classes, array_map( 'strval', (array) ( $context['card_classes'] ?? array() ) ) );
             if ( ! empty( $context['card_colors'] ) ) {
                 // A class instead of `:nth-child()`: a looping carousel moves its slides around.

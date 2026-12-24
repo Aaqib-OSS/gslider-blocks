@@ -2400,14 +2400,10 @@ $pagination: ".swiper-pagination-product-carousel";
 	.gslider-product-carousel-card {
 		column-gap: clamp(10px, 5cqi, 16px);
 
-		&:hover,
-		&:focus-within {
-			color: #fff;
-
-			/* Themes give headings a colour of their own, dark on this dark card. */
-			.gslider-product-carousel-name {
-				color: inherit;
-			}
+		&:hover .gslider-product-carousel-name-link {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
 		}
 	}
 

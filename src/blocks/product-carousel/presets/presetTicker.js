@@ -24,9 +24,10 @@ export const tickerStyles = {
 	carouselPerColumnGap: allDevices( 0 ),
 	peekNextProduct: allDevices( false ),
 
-	/* Card: no surface until the pointer is on it. */
+	/* Card: no surface until the pointer is on it, then a tint of the text. */
 	productCardNormalClassicColor: '',
-	productCardHoverClassicColor: '#15171a',
+	productCardHoverClassicColor:
+		'color-mix(in srgb, currentcolor 7%, transparent)',
 	productCardPaddingDesktop: box( '14' ),
 	productCardPaddingMobile: box( '12' ),
 	productCardBorder: 'none',

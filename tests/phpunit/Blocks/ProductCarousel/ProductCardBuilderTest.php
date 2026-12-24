@@ -258,12 +258,13 @@ class ProductCardBuilderTest {
 		add_filter(
 			'woocommerce_post_class',
 			static function ( $classes ) {
-				return array_merge( $classes, array( 'first', 'my-plugin-class' ) );
+				return array_merge( $classes, array( 'first', 'ast-article-single', 'my-plugin-class' ) );
 			}
 		);
 		$filtered = ProductCardBuilder::render_card( $product );
 		$this->assert_contains( ' my-plugin-class', $filtered, 'Classes other plugins add to products reach the card' );
 		$this->assert_true( 1 !== preg_match( '/class="[^"]*\bfirst\b/', $filtered ), 'The shop grid column class is left out' );
+		$this->assert_true( false === strpos( $filtered, 'ast-article-single' ), 'The class Astra gives the post of a single page is left out' );
 
 		$eager = ProductCardBuilder::render_card( $product, array( 'lazy_load' => false, 'image_size' => 'large' ) );
 		$this->assert_contains( 'loading="eager"', $eager, 'Lazy loading can be turned off' );
