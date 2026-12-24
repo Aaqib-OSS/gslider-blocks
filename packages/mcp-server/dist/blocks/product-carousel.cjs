@@ -5319,7 +5319,7 @@ var bigSaleStyles = {
   saleBadgePosition: "bottom-left",
   saleBadgeColor: "#ffffff",
   saleBadgeBackgroundColor: "#d8131b",
-  saleBadgeFontSize: { Desktop: "40", Tablet: "40", Mobile: "36" },
+  saleBadgeFontSize: allDevices("26"),
   saleBadgeFontWeight: "800",
   saleBadgeLineHeight: allDevices(""),
   saleBadgeBorderRadiusDesktop: {

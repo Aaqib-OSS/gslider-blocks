@@ -1552,9 +1552,27 @@ $pagination: ".swiper-pagination-product-carousel";
 }
 
 /*
- * Studio's arrows and dots. No stronger than the arrow and pagination
- * settings, which come later in the page and win.
+ * Small pale dots; the current one is dark and longer. Like Studio's arrows
+ * below, no stronger than the arrow and pagination settings, which come later
+ * in the page and win.
  */
+#{$wrapper} {
+
+	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet {
+		width: 6px;
+		height: 6px;
+		border-radius: 3px;
+		opacity: 0.4;
+		transform: none;
+	}
+
+	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet-active {
+		width: 22px;
+		opacity: 1;
+	}
+}
+
+/* Studio's arrows. */
 #{$wrapper}:where(.is-preset-studio) {
 
 	&:where(:not(.outside)) {
@@ -1569,20 +1587,6 @@ $pagination: ".swiper-pagination-product-carousel";
 	.swiper-button-prev,
 	.swiper-button-next {
 		box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1), 0 6px 18px -4px rgba(15, 23, 42, 0.25);
-	}
-
-	/* Small pale dots; the current one is dark and longer. */
-	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet {
-		width: 6px;
-		height: 6px;
-		border-radius: 3px;
-		opacity: 0.4;
-		transform: none;
-	}
-
-	:where(.swiper-pagination-horizontal:not(.is-numbers, .is-lines, .swiper-pagination-bullets-dynamic)) .swiper-pagination-bullet-active {
-		width: 22px;
-		opacity: 1;
 	}
 }
 
@@ -1710,6 +1714,21 @@ $pagination: ".swiper-pagination-product-carousel";
 		outline-offset: -5px;
 		box-shadow: none;
 	}
+
+	/*
+	 * The countdown and the stock stand on the button, so the space that a
+	 * shorter card has left is in one place, under the price.
+	 */
+	.gslider-product-carousel-price + :is(.gslider-product-carousel-countdown, .gslider-product-carousel-stock) {
+		margin-top: auto;
+		padding-top: 10px;
+	}
+
+	.gslider-product-carousel-price + .gslider-product-carousel-stock + .gslider-product-carousel-actions,
+	.gslider-product-carousel-price + .gslider-product-carousel-countdown + .gslider-product-carousel-actions,
+	.gslider-product-carousel-price + .gslider-product-carousel-countdown + .gslider-product-carousel-stock + .gslider-product-carousel-actions {
+		margin-top: 0;
+	}
 }
 
 /*
@@ -1721,12 +1740,23 @@ $pagination: ".swiper-pagination-product-carousel";
 
 	/* Two lines of price are no taller than the button beside them. */
 	.gslider-product-carousel-buy-line .gslider-product-carousel-price {
-		line-height: 1.2;
+		line-height: 1.05;
+
+		.price {
+			line-height: 1.05;
+		}
 
 		.price:has(> del) {
 			flex-direction: column;
-			line-height: 1.2;
 		}
+	}
+
+	/* One line for a long SKU, so the tables of a row have the same height. */
+	.gslider-product-carousel-meta-item.is-sku dd {
+		max-width: 75%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.gslider-product-carousel-price del {
@@ -1890,16 +1920,6 @@ $pagination: ".swiper-pagination-product-carousel";
  */
 #{$wrapper}.is-preset-candy {
 	--gslider-pc-image-inset: 10px;
-
-	.gslider-product-carousel-card {
-		isolation: isolate;
-	}
-
-	/* A little brighter, so a light grey backdrop turns white and disappears. */
-	.gslider-product-carousel-image-link {
-		filter: brightness(1.08) saturate(1.12);
-		mix-blend-mode: multiply;
-	}
 
 	.gslider-product-carousel-name {
 		line-height: 1.2;
@@ -2115,6 +2135,14 @@ $pagination: ".swiper-pagination-product-carousel";
 			}
 		}
 	}
+}
+
+/*
+ * Stage's arrows, in the middle of the photo: the text and the button (156px)
+ * stand under it.
+ */
+#{$wrapper}:where(.is-preset-stage.center:not(.is-direction-vertical, .has-thumb-strip, .is-theme-card)) {
+	--swiper-navigation-top-offset: calc(50% - 78px);
 }
 
 /*
