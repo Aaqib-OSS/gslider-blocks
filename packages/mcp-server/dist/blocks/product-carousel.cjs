@@ -5128,6 +5128,13 @@ var studioStyles = {
     bottom: "13",
     left: "16"
   },
+  /* On touch screens at least 44px high. */
+  productButtonPaddingTablet: {
+    top: "15",
+    right: "16",
+    bottom: "15",
+    left: "16"
+  },
   productButtonBorderRadiusDesktop: box("10"),
   /* Sale badge: the discount in a pill. */
   saleBadgeContent: "percentage",
@@ -5503,6 +5510,13 @@ var specStyles = {
     bottom: "12",
     left: "14"
   },
+  /* On touch screens at least 44px high. */
+  productButtonPaddingTablet: {
+    top: "15",
+    right: "14",
+    bottom: "15",
+    left: "14"
+  },
   /* Sale badge: the discount, white on #c92420 is 5.6:1. */
   saleBadgeContent: "percentage",
   saleBadgePosition: "top-left",
@@ -5666,6 +5680,13 @@ var noirStyles = {
     top: "11",
     right: "18",
     bottom: "11",
+    left: "18"
+  },
+  /* On touch screens at least 44px high. */
+  productButtonPaddingTablet: {
+    top: "15",
+    right: "18",
+    bottom: "15",
     left: "18"
   },
   productButtonBorderRadiusDesktop: box("0"),
@@ -6185,6 +6206,13 @@ var mosaicStyles = {
     bottom: "13",
     left: "20"
   },
+  /* On touch screens at least 44px high. */
+  productButtonPaddingTablet: {
+    top: "15",
+    right: "20",
+    bottom: "15",
+    left: "20"
+  },
   productButtonBorderRadiusDesktop: box("10"),
   /* Sale badge: the discount in a pill. */
   saleBadgeContent: "percentage",
@@ -6342,6 +6370,13 @@ var journalStyles = {
   productButtonBackgroundColorHover: "transparent",
   productButtonPaddingDesktop: {
     top: "10",
+    right: "0",
+    bottom: "10",
+    left: "0"
+  },
+  /* On touch screens 44px high, with the line as close to the text. */
+  productButtonPaddingTablet: {
+    top: "18",
     right: "0",
     bottom: "10",
     left: "0"

@@ -90,6 +90,13 @@ export const journalStyles = {
 		bottom: '10',
 		left: '0',
 	},
+	/* On touch screens 44px high, with the line as close to the text. */
+	productButtonPaddingTablet: {
+		top: '18',
+		right: '0',
+		bottom: '10',
+		left: '0',
+	},
 	productButtonBorderRadiusDesktop: box( '0' ),
 
 	/* Sale badge: the discount on a dark label. */

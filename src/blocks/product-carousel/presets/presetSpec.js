@@ -99,6 +99,13 @@ export const specStyles = {
 		bottom: '12',
 		left: '14',
 	},
+	/* On touch screens at least 44px high. */
+	productButtonPaddingTablet: {
+		top: '15',
+		right: '14',
+		bottom: '15',
+		left: '14',
+	},
 
 	/* Sale badge: the discount, white on #c92420 is 5.6:1. */
 	saleBadgeContent: 'percentage',

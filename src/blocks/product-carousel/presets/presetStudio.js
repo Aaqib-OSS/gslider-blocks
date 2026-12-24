@@ -94,6 +94,13 @@ export const studioStyles = {
 		bottom: '13',
 		left: '16',
 	},
+	/* On touch screens at least 44px high. */
+	productButtonPaddingTablet: {
+		top: '15',
+		right: '16',
+		bottom: '15',
+		left: '16',
+	},
 	productButtonBorderRadiusDesktop: box( '10' ),
 
 	/* Sale badge: the discount in a pill. */

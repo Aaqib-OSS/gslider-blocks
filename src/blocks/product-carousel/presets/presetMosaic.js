@@ -79,6 +79,13 @@ export const mosaicStyles = {
 		bottom: '13',
 		left: '20',
 	},
+	/* On touch screens at least 44px high. */
+	productButtonPaddingTablet: {
+		top: '15',
+		right: '20',
+		bottom: '15',
+		left: '20',
+	},
 	productButtonBorderRadiusDesktop: box( '10' ),
 
 	/* Sale badge: the discount in a pill. */

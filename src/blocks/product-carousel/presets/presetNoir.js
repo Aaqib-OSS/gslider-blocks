@@ -87,6 +87,13 @@ export const noirStyles = {
 		bottom: '11',
 		left: '18',
 	},
+	/* On touch screens at least 44px high. */
+	productButtonPaddingTablet: {
+		top: '15',
+		right: '18',
+		bottom: '15',
+		left: '18',
+	},
 	productButtonBorderRadiusDesktop: box( '0' ),
 
 	/* Badges: gold on the photo, dark when sold out. */
