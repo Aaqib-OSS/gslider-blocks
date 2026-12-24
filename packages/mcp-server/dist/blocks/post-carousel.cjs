@@ -7915,6 +7915,35 @@ var buildElementVisibilityStyles = (attributes2, device) => {
         }
 	`;
 };
+var buildLabelAlignment = (attributes2, prefix, device) => {
+  const get = (name) => attributes2[`${prefix}${name}`];
+  const widths = ["Desktop", "Tablet", "Mobile"];
+  const hasOwnMargin = widths.slice(0, widths.indexOf(device) + 1).some((each) => get(`${each}MarginCssStyle`));
+  if (!["horizontal", "timeline"].includes(attributes2.postLayoutMode) || hasOwnMargin || get("NormalBackgroundType") === "gradient" || get("NormalClassicColor") || get("Border") && get("Border") !== "none" || get("BoxShadowCssValue")) {
+    return "";
+  }
+  const [, right, , left] = (get(`Item${device}PaddingCssStyle`) || "").split(" ");
+  return left && right ? `margin-left: calc(-1 * ${left}); margin-right: calc(-1 * ${right});` : "";
+};
+var buildCardFooterStyles = (attributes2, device) => {
+  const {
+    blockId,
+    postLayoutMode,
+    carouselMode,
+    carouselPerColumn,
+    desktopGridColumns
+  } = attributes2;
+  const columnsOn = (each) => carouselMode === "mobile-only" && each === "Desktop" ? desktopGridColumns ?? 3 : carouselPerColumn?.[each];
+  const isSingle = (each) => each !== "Mobile" && Number(columnsOn(each)) === 1;
+  if (postLayoutMode !== "horizontal" || !(isSingle("Desktop") || isSingle("Tablet"))) {
+    return "";
+  }
+  return `
+        .${blockId} {
+            --gslider-post-footer-space: ${isSingle(device) ? "0" : "auto"};
+        }
+	`;
+};
 var buildCategoryStyles = (attributes2, device) => {
   const { blockId, showTaxonomy } = attributes2;
   const isDesktop = device === "Desktop";
@@ -7953,6 +7982,7 @@ var buildCategoryStyles = (attributes2, device) => {
                 ${buildFlexJustify(align)}
                 ${gap ? `gap: ${gap}${gapUnit};` : ""}
                 ${margin ? `margin: ${margin};` : ""}
+                ${buildLabelAlignment(attributes2, "postCategory", device)}
                 ${padding ? `padding: ${padding};` : ""}
             }
 
@@ -7980,6 +8010,7 @@ var buildCategoryStyles = (attributes2, device) => {
             ${buildFlexJustify(align)}
             ${gap ? `gap: ${gap}${gapUnit};` : ""}
             ${margin ? `margin: ${margin};` : ""}
+            ${buildLabelAlignment(attributes2, "postCategory", device)}
             ${padding ? `padding: ${padding};` : ""}
         }
 
@@ -8054,6 +8085,7 @@ var buildTagStyles = (attributes2, device) => {
                 ${buildFlexJustify(align)}
                 ${gap ? `gap: ${gap}${gapUnit};` : ""}
                 ${margin ? `margin: ${margin};` : ""}
+                ${buildLabelAlignment(attributes2, "postTag", device)}
                 ${padding ? `padding: ${padding};` : ""}
             }
 
@@ -8081,6 +8113,7 @@ var buildTagStyles = (attributes2, device) => {
             ${buildFlexJustify(align)}
             ${gap ? `gap: ${gap}${gapUnit};` : ""}
             ${margin ? `margin: ${margin};` : ""}
+            ${buildLabelAlignment(attributes2, "postTag", device)}
             ${padding ? `padding: ${padding};` : ""}
         }
 
@@ -8496,6 +8529,7 @@ var buildResponsiveBreakpoint = (attributes2, device, maxWidth) => `
         ${buildBadgeOverlayResponsive(attributes2, device)}
         ${buildImageWrapperResponsive(attributes2, device)}
         ${buildElementVisibilityStyles(attributes2, device)}
+        ${buildCardFooterStyles(attributes2, device)}
         ${buildCategoryStyles(attributes2, device)}
         ${buildTagStyles(attributes2, device)}
         ${buildImageTagResponsive(attributes2, device)}
@@ -8521,6 +8555,7 @@ var generatePostCarouselStyle = (attributes2) => {
         ${buildExcerptStyles(attributes2, "Desktop")}
         ${buildImageWrapperDesktop(attributes2)}
         ${buildElementVisibilityStyles(attributes2, "Desktop")}
+        ${buildCardFooterStyles(attributes2, "Desktop")}
         ${buildCategoryStyles(attributes2, "Desktop")}
         ${buildTagStyles(attributes2, "Desktop")}
         ${buildImageTagDesktop(attributes2)}
