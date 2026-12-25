@@ -65,6 +65,25 @@ const SLIDES = {
 	} ) ),
 };
 
+const IMAGE_LIGHTBOX = [
+	'image-slider',
+	{
+		enableLightbox: allDevices( true ),
+		showCaption: { Desktop: true, Tablet: false, Mobile: false },
+		autoplay: true,
+		autoplayDelay: allDevices( 2000 ),
+	},
+];
+
+const imageColumns = ( infiniteLoop ) => [
+	'image-slider',
+	{
+		enableLightbox: allDevices( true ),
+		infiniteLoop,
+		carouselPerColumn: { Desktop: 3, Tablet: 2, Mobile: 1 },
+	},
+];
+
 /**
  * Page slug: the blocks on it, each as [ block, attributes, slides ], or the
  * name of a file in `content/` that holds the saved content of the page.
@@ -123,17 +142,29 @@ const PAGES = {
 			},
 		],
 	],
-	'image-lightbox': [
+	'image-lightbox': [ IMAGE_LIGHTBOX ],
+	// filters.php keeps the previous lightbox on this page.
+	'image-lightbox-legacy': [ IMAGE_LIGHTBOX ],
+	'image-flexi-lightbox': [
+		IMAGE_LIGHTBOX,
 		[
-			'image-slider',
-			{
-				enableLightbox: allDevices( true ),
-				showCaption: { Desktop: true, Tablet: false, Mobile: false },
-				autoplay: true,
-				autoplayDelay: allDevices( 2000 ),
-			},
+			'flexi-content',
+			{ enableSlideLightbox: allDevices( true ) },
+			times( 4, ( n ) => ( {
+				blocks: [
+					{
+						type: 'image',
+						url: `${ IMAGES }/logo-${ n }.svg`,
+						alt: `Flexi image ${ n }`,
+					},
+				],
+			} ) ),
 		],
 	],
+	'image-lightbox-columns': [ imageColumns( false ) ],
+	'image-lightbox-columns-loop': [ imageColumns( true ) ],
+	// Three images and a YouTube video, saved in the editor by version 1.2.5.
+	'image-lightbox-video': 'image-lightbox-video.html',
 	'image-lightbox-devices': [
 		[
 			'image-slider',

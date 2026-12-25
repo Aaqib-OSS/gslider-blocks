@@ -101,25 +101,14 @@ if ( ! class_exists( LightboxLabels::class, false ) ) {
 		 * @return string The markup, unchanged when no element has the class.
 		 */
 		public static function attach( string $html, string $wrapper_class ): string {
-			$labels = wp_json_encode( self::labels() );
+			// No quote and no entity in the JSON itself: esc_attr(), which WordPress 6.3 uses
+			// for an attribute, leaves an entity of a translation as it is.
+			$labels = wp_json_encode( self::labels(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_HEX_APOS );
 			if ( ! is_string( $labels ) ) {
 				return $html;
 			}
 
-			$processor = new \WP_HTML_Tag_Processor( $html );
-			while ( $processor->next_tag() ) {
-				// has_class() needs WordPress 6.4; the plugin supports 6.3.
-				$class = $processor->get_attribute( 'class' );
-				if (
-					is_string( $class ) &&
-					in_array( $wrapper_class, preg_split( '/\s+/', $class ), true )
-				) {
-					$processor->set_attribute( self::ATTRIBUTE, $labels );
-					return $processor->get_updated_html();
-				}
-			}
-
-			return $html;
+			return WrapperAttribute::add( $html, $wrapper_class, self::ATTRIBUTE, $labels );
 		}
 	}
 }
