@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars, jsdoc/require-param, react-hooks/exhaustive-deps, import/no-unresolved */
 import { __ } from '@wordpress/i18n';
-import { useState, useEffect, useCallback, memo } from '@wordpress/element';
+import { useState, useCallback, memo } from '@wordpress/element';
 import { PanelBody, ToggleControl, BaseControl } from '@wordpress/components';
 
 /**
@@ -8,10 +8,8 @@ import { PanelBody, ToggleControl, BaseControl } from '@wordpress/components';
  */
 import {
 	ARROW_ICON_ALIGN,
-	VERTICAL_ALIGN,
 	NORMAL_HOVER,
 	BORDER_STYLES,
-	CAROUSEL_EFFECT_OPTIONS,
 	PAGINATION_TYPE,
 	NORMAL_ACTIVE,
 	NAVIGATION_ARROW_POSITION_TYPE,
@@ -30,13 +28,16 @@ import BoxShadowSettingsControl from '@Components/box-shadow-control';
 import BackgroundControl from '@Components/background-control';
 import ImageControl from '@Components/image-control';
 import InspectorControl from '@Components/inspector-controls';
-import LoadGoogleFont from '@Utils/loadGoogleFont';
-import ResponsiveAlignmentControl from '@Components/responsive-alignment-control';
-import { useDeviceType } from '@Utils/displayType';
 import InputControls from '@Components/input-control';
 import SelectControls from '@Components/select-controls';
 import IconPicker from '@Components/icon-picker';
-import ResponsiveToggleControl from '@Components/responsive-toggle-control';
+import useInspectorEffects from './inspector/useInspectorEffects';
+import ShowHidePanel from './inspector/general/ShowHidePanel';
+import LayoutContentPanel from './inspector/general/LayoutContentPanel';
+import CarouselSettingsPanel from './inspector/general/CarouselSettingsPanel';
+import HoverEffectPanel from './inspector/general/HoverEffectPanel';
+import CarouselEffectPanel from './inspector/general/CarouselEffectPanel';
+import PerformancePanel from './inspector/general/PerformancePanel';
 
 const Inspector = ( { attributes, setAttributes } ) => {
 	const {
@@ -606,13 +607,7 @@ const Inspector = ( { attributes, setAttributes } ) => {
 		/** End Global Box Shadow */
 	} = attributes;
 
-	/** Get Current Device Type */
-	const currentDeviceType = useDeviceType();
-
-	/** Set Device Type */
-	useEffect( () => {
-		setAttributes( { deviceType: currentDeviceType } );
-	}, [ currentDeviceType ] );
+	useInspectorEffects( attributes, setAttributes );
 
 	const defaultOpenPanels = {
 		general: 'show-hide-elements',
@@ -628,77 +623,6 @@ const Inspector = ( { attributes, setAttributes } ) => {
 			[ tabName ]: prev[ tabName ] === panelKey ? null : panelKey,
 		} ) );
 	}, [] );
-
-	/** Format Spacing */
-	const formatSpacingSide = ( value, unit ) =>
-		value === '' || value === undefined || value === null
-			? '0'
-			: `${ value }${ unit }`;
-
-	const spacingFormat = ( spacing, units ) => {
-		const hasValue = ( v ) => v !== '' && v !== undefined && v !== null;
-		const hasAny =
-			hasValue( spacing?.top ) ||
-			hasValue( spacing?.right ) ||
-			hasValue( spacing?.bottom ) ||
-			hasValue( spacing?.left );
-
-		return hasAny
-			? `${ formatSpacingSide(
-					spacing.top,
-					units
-			  ) } ${ formatSpacingSide(
-					spacing.right,
-					units
-			  ) } ${ formatSpacingSide(
-					spacing.bottom,
-					units
-			  ) } ${ formatSpacingSide( spacing.left, units ) }`
-			: '';
-	};
-
-	/** set the css style if have default padding */
-	useEffect( () => {
-		setAttributes( {
-			navigationArrowDesktopBorderRadiusCssStyle: spacingFormat(
-				navigationArrowDesktopBorderRadius,
-				navigationArrowBorderRadiusUnits.Desktop
-			),
-			navigationArrowTabletBorderRadiusCssStyle: spacingFormat(
-				navigationArrowTabletBorderRadius,
-				navigationArrowBorderRadiusUnits.Tablet
-			),
-			navigationArrowMobileBorderRadiusCssStyle: spacingFormat(
-				navigationArrowMobileBorderRadius,
-				navigationArrowBorderRadiusUnits.Mobile
-			),
-
-			paginationNormalDotsDesktopBorderRadiusCssStyle: spacingFormat(
-				paginationNormalDotsDesktopBorderRadius,
-				paginationNormalDotsBorderRadiusUnits.Desktop
-			),
-			paginationNormalDotsTabletBorderRadiusCssStyle: spacingFormat(
-				paginationNormalDotsTabletBorderRadius,
-				paginationNormalDotsBorderRadiusUnits.Tablet
-			),
-			paginationNormalDotsMobileBorderRadiusCssStyle: spacingFormat(
-				paginationNormalDotsMobileBorderRadius,
-				paginationNormalDotsBorderRadiusUnits.Mobile
-			),
-		} );
-	}, [
-		navigationArrowDesktopBorderRadius,
-		navigationArrowTabletBorderRadius,
-		navigationArrowMobileBorderRadius,
-		navigationArrowBorderRadiusUnits,
-
-		paginationNormalDotsDesktopBorderRadius,
-		paginationNormalDotsTabletBorderRadius,
-		paginationNormalDotsMobileBorderRadius,
-		paginationNormalDotsBorderRadiusUnits,
-	] );
-	/** end if have default padding then set the css style */
-
 	/** Navigation Custom Arrows */
 	const navigationArrowsIconLeftHandler = ( IconName ) => {
 		setAttributes( { navigationArrowsIconLeft: IconName } );
@@ -708,387 +632,43 @@ const Inspector = ( { attributes, setAttributes } ) => {
 	};
 	/** End Navigation Custom Arrows */
 
-	/** Start Load Google Font */
-	LoadGoogleFont( imageCaptionFontFamily );
-	LoadGoogleFont( imageTooltipFontFamily );
-	/** End Load Google Font */
-
 	/**
 	 * Inspector General Controls
 	 */
 	const generalControls = (
 		<>
-			<PanelBody
-				title={ __( 'Show / Hide Elements', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'show-hide-elements' }
-				onToggle={ () =>
-					togglePanel( 'general', 'show-hide-elements' )
-				}
-			>
-				<ResponsiveToggleControl
-					label={ __( 'Show Caption', 'gslider-blocks' ) }
-					toggleValue={ showCaption }
-					setToggleValue={ ( value ) =>
-						setAttributes( { showCaption: value } )
-					}
-					deviceType={ deviceType }
-					setAttributes={ setAttributes }
-				/>
-				<ResponsiveToggleControl
-					label={ __( 'Show Navigation', 'gslider-blocks' ) }
-					toggleValue={ showNavigation }
-					setToggleValue={ ( value ) =>
-						setAttributes( { showNavigation: value } )
-					}
-					deviceType={ deviceType }
-					setAttributes={ setAttributes }
-				/>
-				<ResponsiveToggleControl
-					label={ __( 'Show Pagination', 'gslider-blocks' ) }
-					toggleValue={ showPagination }
-					setToggleValue={ ( value ) =>
-						setAttributes( { showPagination: value } )
-					}
-					deviceType={ deviceType }
-					setAttributes={ setAttributes }
-				/>
-				<ToggleControl
-					label={ __( 'Enable image Links', 'gslider-blocks' ) }
-					help={ __(
-						'Allow images to be clickable with custom URLs',
-						'gslider-blocks'
-					) }
-					checked={ enableimageLinks }
-					onChange={ ( value ) =>
-						setAttributes( { enableimageLinks: value } )
-					}
-				/>
-				<ResponsiveToggleControl
-					label={ __( 'Enable Lightbox', 'gslider-blocks' ) }
-					toggleValue={ enableLightbox }
-					setToggleValue={ ( value ) =>
-						setAttributes( { enableLightbox: value } )
-					}
-					deviceType={ deviceType }
-					setAttributes={ setAttributes }
-				/>
-				<ToggleControl
-					label={ __( 'Enable Tooltip', 'gslider-blocks' ) }
-					help={ __(
-						'Show custom tooltip text when hovering over images',
-						'gslider-blocks'
-					) }
-					checked={ showTooltip }
-					onChange={ ( value ) =>
-						setAttributes( { showTooltip: value } )
-					}
-				/>
-			</PanelBody>
-			<PanelBody
-				title={ __( 'Layout & Content Setting', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'layout-content-setting' }
-				onToggle={ () =>
-					togglePanel( 'general', 'layout-content-setting' )
-				}
-			>
-				<ResponsiveRangeControl
-					label={ __( 'Height', 'gslider-blocks' ) }
-					rangeValue={ layoutHeight }
-					onChangeValue={ ( value ) =>
-						setAttributes( { layoutHeight: value } )
-					}
-					onUnitChange={ ( value ) =>
-						setAttributes( { layoutHeightUnits: value } )
-					}
-					deviceType={ deviceType }
-					units={ layoutHeightUnits }
-					resetFallbackValue={ {
-						px: '500',
-						'%': '50',
-						vh: '50',
-						vw: '50',
-						em: '20',
-						rem: '20',
-					} }
-				/>
+			<ShowHidePanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
+			<LayoutContentPanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
 
-				<ResponsiveAlignmentControl
-					label={ __( 'Vertical Alignment', 'gslider-blocks' ) }
-					options={ VERTICAL_ALIGN }
-					alignmentValue={ verticalAlign }
-					setAlignmentValue={ ( value ) =>
-						setAttributes( { verticalAlign: value } )
-					}
-					deviceType={ deviceType }
-					setAttributes={ setAttributes }
-					className="gslider-vertical-alignment"
-				/>
-			</PanelBody>
+			<CarouselSettingsPanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
 
-			<PanelBody
-				title={ __( 'Carousel Settings', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'carousel-settings' }
-				onToggle={ () => togglePanel( 'general', 'carousel-settings' ) }
-			>
-				<ResponsiveRangeControl
-					min={ 1 }
-					max={ 12 }
-					label={ __( 'Number of Columns', 'gslider-blocks' ) }
-					rangeValue={ carouselPerColumn }
-					onChangeValue={ ( value ) =>
-						setAttributes( { carouselPerColumn: value } )
-					}
-					deviceType={ deviceType }
-					step={ 1 }
-					resetFallbackValue={ '1' }
-					isRangeUnit={ false }
-				/>
-				<ResponsiveRangeControl
-					min={ 0 }
-					max={ 200 }
-					label={ __( 'Column Gap (px)', 'gslider-blocks' ) }
-					rangeValue={ carouselPerColumnGap }
-					onChangeValue={ ( value ) =>
-						setAttributes( { carouselPerColumnGap: value } )
-					}
-					deviceType={ deviceType }
-					step={ 1 }
-					resetFallbackValue={ '0' }
-					isRangeUnit={ false }
-				/>
-				<ToggleControl
-					label={ __( 'Infinite Loop', 'gslider-blocks' ) }
-					checked={ infiniteLoop }
-					onChange={ ( value ) =>
-						setAttributes( { infiniteLoop: value } )
-					}
-				/>
-				<ToggleControl
-					label={ __( 'Touch Swipe Control', 'gslider-blocks' ) }
-					checked={ allowTouchMove }
-					onChange={ ( value ) =>
-						setAttributes( { allowTouchMove: value } )
-					}
-				/>
-				<ToggleControl
-					label={ __( 'Pause on Hover', 'gslider-blocks' ) }
-					checked={ pauseOnHover }
-					onChange={ ( value ) =>
-						setAttributes( { pauseOnHover: value } )
-					}
-				/>
-				<ToggleControl
-					label={ __(
-						'Stop Autoplay at Last Slide',
-						'gslider-blocks'
-					) }
-					checked={ stopOnLastSlide }
-					onChange={ ( value ) => {
-						setAttributes( { stopOnLastSlide: value } );
-						if ( value ) {
-							setAttributes( { infiniteLoop: false } );
-							setAttributes( { autoplay: true } );
-						}
-					} }
-				/>
-				<ToggleControl
-					label={ __(
-						'Reverse Autoplay Direction',
-						'gslider-blocks'
-					) }
-					checked={ reverseDirection }
-					onChange={ ( value ) => {
-						setAttributes( { reverseDirection: value } );
-						if ( value ) {
-							setAttributes( { autoplay: true } );
-						}
-					} }
-				/>
-				<ToggleControl
-					label={ __( 'Mousewheel Navigation', 'gslider-blocks' ) }
-					checked={ mousewheelControl }
-					onChange={ ( value ) =>
-						setAttributes( { mousewheelControl: value } )
-					}
-				/>
-				<ToggleControl
-					label={ __( 'Keyboard Navigation', 'gslider-blocks' ) }
-					checked={ keyboardNavigation }
-					onChange={ ( value ) =>
-						setAttributes( { keyboardNavigation: value } )
-					}
-				/>
-				<ToggleControl
-					label={ __( 'Autoplay', 'gslider-blocks' ) }
-					checked={ autoplay }
-					onChange={ ( value ) =>
-						setAttributes( { autoplay: value } )
-					}
-				/>
-				{ autoplay && (
-					<ResponsiveRangeControl
-						min={ 500 }
-						max={ 20000 }
-						label={ __( 'Autoplay Delay (ms)', 'gslider-blocks' ) }
-						rangeValue={ autoplayDelay }
-						onChangeValue={ ( value ) =>
-							setAttributes( { autoplayDelay: value } )
-						}
-						deviceType={ deviceType }
-						step={ 100 }
-						resetFallbackValue={ '1000' }
-						isRangeUnit={ false }
-					/>
-				) }
-
-				<ResponsiveRangeControl
-					min={ 100 }
-					max={ 5000 }
-					label={ __( 'Transition Speed (ms)', 'gslider-blocks' ) }
-					rangeValue={ speed }
-					onChangeValue={ ( value ) =>
-						setAttributes( { speed: value } )
-					}
-					deviceType={ deviceType }
-					step={ 50 }
-					resetFallbackValue={ '800' }
-					isRangeUnit={ false }
-				/>
-			</PanelBody>
-
-			<PanelBody
-				title={ __( 'image Hover Effect', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'image-hover-effect' }
-				onToggle={ () =>
-					togglePanel( 'general', 'image-hover-effect' )
-				}
-			>
-				<SelectControls
-					label={ __( 'Hover Effect', 'gslider-blocks' ) }
-					options={ [
-						{
-							label: __( 'None', 'gslider-blocks' ),
-							value: 'none',
-						},
-						{
-							label: __( 'Opacity', 'gslider-blocks' ),
-							value: 'opacity',
-						},
-						{
-							label: __( 'Scale', 'gslider-blocks' ),
-							value: 'scale',
-						},
-						{
-							label: __( 'Move Up', 'gslider-blocks' ),
-							value: 'move-up',
-						},
-						{
-							label: __( 'Grayscale to Color', 'gslider-blocks' ),
-							value: 'grayscale',
-						},
-						{
-							label: __( 'Opacity & Scale', 'gslider-blocks' ),
-							value: 'both',
-						},
-					] }
-					value={ imageLinkHoverEffect }
-					onChange={ ( value ) =>
-						setAttributes( { imageLinkHoverEffect: value } )
-					}
-				/>
-
-				{ ( imageLinkHoverEffect === 'opacity' ||
-					imageLinkHoverEffect === 'both' ) && (
-					<ResponsiveRangeControl
-						min={ 0 }
-						max={ 1 }
-						step={ 0.05 }
-						label={ __( 'Hover Opacity', 'gslider-blocks' ) }
-						rangeValue={ imageLinkHoverOpacity }
-						onChangeValue={ ( value ) =>
-							setAttributes( { imageLinkHoverOpacity: value } )
-						}
-						deviceType={ deviceType }
-						resetFallbackValue={ '0.8' }
-						isRangeUnit={ false }
-					/>
-				) }
-
-				{ ( imageLinkHoverEffect === 'scale' ||
-					imageLinkHoverEffect === 'both' ) && (
-					<ResponsiveRangeControl
-						min={ 0.8 }
-						max={ 1.5 }
-						step={ 0.05 }
-						label={ __( 'Hover Scale', 'gslider-blocks' ) }
-						rangeValue={ imageLinkHoverScale }
-						onChangeValue={ ( value ) =>
-							setAttributes( { imageLinkHoverScale: value } )
-						}
-						deviceType={ deviceType }
-						resetFallbackValue={ '1.05' }
-						isRangeUnit={ false }
-					/>
-				) }
-
-				{ imageLinkHoverEffect === 'move-up' && (
-					<ResponsiveRangeControl
-						label={ __( 'Lift Amount', 'gslider-blocks' ) }
-						rangeValue={ imageLinkHoverLift }
-						onChangeValue={ ( value ) =>
-							setAttributes( { imageLinkHoverLift: value } )
-						}
-						onUnitChange={ ( value ) =>
-							setAttributes( { imageLinkHoverLiftUnits: value } )
-						}
-						deviceType={ deviceType }
-						units={ imageLinkHoverLiftUnits }
-						resetFallbackValue={ {
-							px: '10',
-							'%': '5',
-							em: '1',
-							rem: '1',
-							vw: '1',
-							vh: '1',
-						} }
-						isRangeUnit={ true }
-						unitBounds={ {
-							px: { min: 0, max: 200, step: 1 },
-							em: { min: 0, max: 10, step: 0.1 },
-							rem: { min: 0, max: 10, step: 0.1 },
-							'%': { min: 0, max: 100, step: 1 },
-						} }
-					/>
-				) }
-
-				<ResponsiveRangeControl
-					min={ 100 }
-					max={ 1000 }
-					step={ 50 }
-					label={ __( 'Transition Duration (ms)', 'gslider-blocks' ) }
-					rangeValue={ imageLinkTransitionDuration }
-					onChangeValue={ ( value ) =>
-						setAttributes( { imageLinkTransitionDuration: value } )
-					}
-					deviceType={ deviceType }
-					resetFallbackValue={ '300' }
-					isRangeUnit={ false }
-				/>
-			</PanelBody>
-			<PanelBody
-				title={ __( 'Carousel Effect', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'carousel-effect' }
-				onToggle={ () => togglePanel( 'general', 'carousel-effect' ) }
-			>
-				<SelectControls
-					label={ __( 'Effect Type', 'gslider-blocks' ) }
-					options={ CAROUSEL_EFFECT_OPTIONS }
-					value={ carouselEffect }
-					onChange={ ( value ) =>
-						setAttributes( { carouselEffect: value } )
-					}
-				/>
-			</PanelBody>
+			<HoverEffectPanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
+			<CarouselEffectPanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
 
 			{ showNavigation?.[ deviceType ] && (
 				<PanelBody
@@ -1718,26 +1298,12 @@ const Inspector = ( { attributes, setAttributes } ) => {
 				</PanelBody>
 			) }
 
-			<PanelBody
-				title={ __( 'Performance Settings', 'gslider-blocks' ) }
-				opened={ openPanels.general === 'performance-settings' }
-				onToggle={ () =>
-					togglePanel( 'general', 'performance-settings' )
-				}
-				initialOpen={ false }
-			>
-				<ToggleControl
-					label={ __( 'Enable Lazy Loading', 'gslider-blocks' ) }
-					help={ __(
-						'Delay loading of images until they are in the viewport.',
-						'gslider-blocks'
-					) }
-					checked={ enableLazyLoad }
-					onChange={ ( value ) =>
-						setAttributes( { enableLazyLoad: value } )
-					}
-				/>
-			</PanelBody>
+			<PerformancePanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				openPanels={ openPanels }
+				togglePanel={ togglePanel }
+			/>
 		</>
 	);
 
