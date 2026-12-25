@@ -84,9 +84,13 @@ const imageColumns = ( infiniteLoop ) => [
 	},
 ];
 
+const PARAGRAPH =
+	'<!-- wp:paragraph --><p>Text beside the slider</p><!-- /wp:paragraph -->';
+
 /**
- * Page slug: the blocks on it, each as [ block, attributes, slides ], or the
- * name of a file in `content/` that holds the saved content of the page.
+ * Page slug: the blocks on it, each as [ block, attributes, slides ] or as
+ * saved markup, or the name of a file in `content/` that holds the saved
+ * content of the page.
  * Without slides of its own a block gets those of `SLIDES`.
  */
 const PAGES = {
@@ -142,6 +146,37 @@ const PAGES = {
 			},
 		],
 	],
+	'image-row': [
+		'<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap"}} --><div class="wp-block-group">',
+		[ 'image-slider' ],
+		`${ PARAGRAPH }</div><!-- /wp:group -->`,
+	],
+	// The grid of a theme, with the slider inside a cell.
+	'image-grid': [
+		'<!-- wp:html --><style>.e2e-grid { display: grid; grid-template-columns: repeat(2, 1fr); }</style><!-- /wp:html -->',
+		'<!-- wp:group {"className":"e2e-grid"} --><div class="wp-block-group e2e-grid"><!-- wp:group --><div class="wp-block-group">',
+		[ 'image-slider' ],
+		`</div><!-- /wp:group -->${ PARAGRAPH }</div><!-- /wp:group -->`,
+	],
+	// The slider is an item in a flex row of a theme and shows all its images.
+	...Object.fromEntries(
+		[ 1, 3 ].map( ( count ) => [
+			`image-flex-${ count }`,
+			[
+				'<!-- wp:html --><style>.e2e-flex { display: flex; gap: 20px; }</style><!-- /wp:html -->',
+				'<!-- wp:group {"className":"e2e-flex"} --><div class="wp-block-group e2e-flex">',
+				[
+					'image-slider',
+					{ carouselPerColumn: allDevices( count ) },
+					times( count, ( n ) => ( {
+						url: `${ IMAGES }/hero-slide-${ n }.svg`,
+						alt: `Wide image ${ n }`,
+					} ) ),
+				],
+				`${ PARAGRAPH }</div><!-- /wp:group -->`,
+			],
+		] )
+	),
 	'image-lightbox': [ IMAGE_LIGHTBOX ],
 	// filters.php keeps the previous lightbox on this page.
 	'image-lightbox-legacy': [ IMAGE_LIGHTBOX ],
@@ -229,7 +264,9 @@ export const buildPages = async () => {
 		}
 		const markup = [];
 		for ( const block of blocks ) {
-			markup.push( await buildBlock( block ) );
+			markup.push(
+				typeof block === 'string' ? block : await buildBlock( block )
+			);
 		}
 		pages[ slug ] = markup.join( '\n\n' );
 	}
