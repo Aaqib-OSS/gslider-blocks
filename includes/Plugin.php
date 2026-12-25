@@ -30,6 +30,7 @@ use GSlider\Admin\DashboardController;
 use GSlider\Admin\SvgUploadScanner;
 use GSlider\Blocks\ImageSlider\ArrowIcons;
 use GSlider\Blocks\ImageSlider\SlideImages;
+use GSlider\Blocks\ImageSlider\SliderLabels;
 use GSlider\Blocks\Testimonial\RatingLabel;
 use GSlider\Blocks\ProductCarousel\ProductQuickView;
 use GSlider\Blocks\ProductCarousel\RecentlyViewed;
@@ -78,6 +79,7 @@ if ( ! class_exists( Plugin::class, false ) ) {
 			DashboardController::class,
 			SvgUploadScanner::class,
 			ArrowIcons::class,
+			SliderLabels::class,
 			RatingLabel::class,
 			SlideImages::class,
 			ProductQuickView::class,
