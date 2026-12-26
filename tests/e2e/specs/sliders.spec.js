@@ -873,6 +873,34 @@ test.describe( 'an image slider with autoplay stands still', () => {
 	} );
 } );
 
+test( 'decimal columns show a part of the next image', async ( { page } ) => {
+	await page.setViewportSize( { width: 390, height: 900 } );
+	const slider = await open( page, 'image-peek', 'image-slider' );
+	// How much of an image can be seen, from 0 to 1.
+	const partInView = async ( name ) => {
+		const img = slider.track.locator( `img[alt="${ name }"]` );
+		await expect( img ).toBeVisible();
+		await expect
+			.poll( () => img.evaluate( ( { naturalWidth } ) => naturalWidth ) )
+			.toBeGreaterThan( 0 );
+		const image = await img.boundingBox();
+		const track = await slider.track.boundingBox();
+		const width =
+			Math.min( image.x + image.width, track.x + track.width ) -
+			Math.max( image.x, track.x );
+		return Math.max( 0, width / image.width );
+	};
+
+	expect( await slider.view() ).toEqual( [
+		expect.stringContaining( 'Image 1' ),
+	] );
+	expect( await partInView( 'Image 2' ) ).toBeCloseTo( 0.2, 1 );
+	expect( await slider.swipe() ).toEqual( [
+		expect.stringContaining( 'Image 2' ),
+	] );
+	expect( await partInView( 'Image 3' ) ).toBeCloseTo( 0.2, 1 );
+} );
+
 test.describe( 'an image slider with too few slides for a loop', () => {
 	// Every slide of the slider, in the order of the page.
 	const order = ( slider ) =>
