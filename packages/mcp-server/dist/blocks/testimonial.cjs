@@ -4854,6 +4854,48 @@ function Save({ attributes: attributes2 }) {
 }
 
 // ../../src/blocks/testimonial/styling.js
+var getFlexAlignment = (alignment) => {
+  if (alignment === "left") {
+    return "flex-start";
+  }
+  if (alignment === "right") {
+    return "flex-end";
+  }
+  return "center";
+};
+var resolveGradient = (customEnabled, customValue, gradient, classic) => {
+  if (customEnabled && customValue) {
+    return customValue;
+  }
+  if (gradient) {
+    return gradient;
+  }
+  return classic;
+};
+var getPaginationPositionCss = (paginationType, progressbarPosition, progressbarUnits, dotsPosition, dotsUnits, device) => {
+  if (paginationType === "progressbar") {
+    return progressbarPosition[device] ? `top: ${progressbarPosition[device]}${progressbarUnits[device]} !important;` : "";
+  }
+  return dotsPosition[device] ? `bottom: ${dotsPosition[device]}${dotsUnits[device]} !important;` : "";
+};
+var getResponsiveOutsideOffset = (offsetObj, unitObj, devices) => {
+  for (const device of devices) {
+    if (offsetObj?.[device]) {
+      return `${offsetObj[device]}${unitObj?.[device] || "px"}`;
+    }
+  }
+  return "30px";
+};
+var getHasPaginationCss = (blockId, showPagination, device, fallbackDevices, shown, hidden) => {
+  const rule = (declarations) => `.${blockId}.gslider-testimonial-wrapper.has-pagination { ${declarations} }`;
+  if (showPagination?.[device]) {
+    return rule(shown);
+  }
+  if (fallbackDevices.some((d) => showPagination?.[d])) {
+    return rule(hidden);
+  }
+  return "";
+};
 var generateBaseSliderStyle = (attributes2) => {
   const {
     blockId,
@@ -5700,7 +5742,9 @@ var generateBaseSliderStyle = (attributes2) => {
         .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper {
             ${contentWidth?.Desktop ? `max-width: ${contentWidth.Desktop}${contentWidthUnits?.Desktop};` : ""}
             ${contentAlignment?.Desktop ? `text-align: ${contentAlignment.Desktop};` : ""}
-            ${contentHorizontalAlignment?.Desktop ? `align-items: ${contentHorizontalAlignment.Desktop === "left" ? "flex-start" : contentHorizontalAlignment.Desktop === "right" ? "flex-end" : "center"};` : ""}
+            ${contentHorizontalAlignment?.Desktop ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Desktop
+  )};` : ""}
 
             ${contentHorizontalAlignment?.Desktop === "left" ? `margin-right: auto; margin-left: 0;` : ""}
             ${contentHorizontalAlignment?.Desktop === "center" ? `margin-left: auto; margin-right: auto;` : ""}
@@ -5710,7 +5754,9 @@ var generateBaseSliderStyle = (attributes2) => {
 
         .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-testimonial-content-group,
         .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group {
-            ${contentHorizontalAlignment?.Desktop ? `align-items: ${contentHorizontalAlignment.Desktop === "left" ? "flex-start" : contentHorizontalAlignment.Desktop === "right" ? "flex-end" : "center"};` : ""}
+            ${contentHorizontalAlignment?.Desktop ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Desktop
+  )};` : ""}
         }
 
         .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group .gslider-author-meta {
@@ -5839,7 +5885,12 @@ var generateBaseSliderStyle = (attributes2) => {
             ${quoteIconDesktopPaddingCssStyle ? `padding: ${quoteIconDesktopPaddingCssStyle};` : ""}
 
             ${quoteIconNormalBackgroundType === "gradient" ? `
-                background: ${quoteIconNormalCustomGradientSwitcher && quoteIconNormalCustomGradientInputValue ? quoteIconNormalCustomGradientInputValue : quoteIconNormalGradientColor ? quoteIconNormalGradientColor : quoteIconNormalClassicColor};
+                background: ${resolveGradient(
+    quoteIconNormalCustomGradientSwitcher,
+    quoteIconNormalCustomGradientInputValue,
+    quoteIconNormalGradientColor,
+    quoteIconNormalClassicColor
+  )};
             ` : `
                 ${quoteIconNormalClassicColor ? `background: ${quoteIconNormalClassicColor};` : ""}
             `}
@@ -5868,7 +5919,12 @@ var generateBaseSliderStyle = (attributes2) => {
 
         .${blockId}.gslider-testimonial-wrapper:hover .gslider-testimonial-quote-icon-wrapper {
             ${quoteIconHoverBackgroundType === "gradient" ? `
-                background: ${quoteIconHoverCustomGradientSwitcher && quoteIconHoverCustomGradientInputValue ? quoteIconHoverCustomGradientInputValue : quoteIconHoverGradientColor ? quoteIconHoverGradientColor : quoteIconHoverClassicColor};
+                background: ${resolveGradient(
+    quoteIconHoverCustomGradientSwitcher,
+    quoteIconHoverCustomGradientInputValue,
+    quoteIconHoverGradientColor,
+    quoteIconHoverClassicColor
+  )};
             ` : `
                 ${quoteIconHoverClassicColor ? `background: ${quoteIconHoverClassicColor};` : ""}
             `}
@@ -5901,7 +5957,9 @@ var generateBaseSliderStyle = (attributes2) => {
         .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-inner {
             display: flex;
             align-items: center;
-            justify-content: ${contentHorizontalAlignment.Desktop === "left" ? "flex-start" : contentHorizontalAlignment.Desktop === "right" ? "flex-end" : "center"};
+            justify-content: ${getFlexAlignment(
+    contentHorizontalAlignment.Desktop
+  )};
             gap: ${ratingNumberGap.Desktop}${ratingNumberGapUnits.Desktop};
         }
         .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-wrap {
@@ -6045,7 +6103,12 @@ var generateBaseSliderStyle = (attributes2) => {
         .${blockId} .swiper-button-next {
             ${navigationArrowColor ? `color: ${navigationArrowColor};` : ""}
             ${navigationArrowNormalBackgroundType === "gradient" ? `  
-                background: ${navigationArrowNormalCustomGradientSwitcher && navigationArrowNormalCustomGradientInputValue ? navigationArrowNormalCustomGradientInputValue : navigationArrowNormalGradientColor ? navigationArrowNormalGradientColor : navigationArrowNormalClassicColor};
+                background: ${resolveGradient(
+    navigationArrowNormalCustomGradientSwitcher,
+    navigationArrowNormalCustomGradientInputValue,
+    navigationArrowNormalGradientColor,
+    navigationArrowNormalClassicColor
+  )};
             ` : `
                 ${navigationArrowNormalClassicColor ? `background: ${navigationArrowNormalClassicColor};` : ""}
             `}
@@ -6080,7 +6143,12 @@ var generateBaseSliderStyle = (attributes2) => {
         .${blockId}.gslider-testimonial-wrapper:hover .swiper-button-next {
             ${navigationArrowColorHover ? `color: ${navigationArrowColorHover};` : ""}
             ${navigationArrowHoverBackgroundType === "gradient" ? `
-                background: ${navigationArrowHoverCustomGradientSwitcher && navigationArrowHoverCustomGradientInputValue ? navigationArrowHoverCustomGradientInputValue : navigationArrowHoverGradientColor ? navigationArrowHoverGradientColor : navigationArrowHoverClassicColor};
+                background: ${resolveGradient(
+    navigationArrowHoverCustomGradientSwitcher,
+    navigationArrowHoverCustomGradientInputValue,
+    navigationArrowHoverGradientColor,
+    navigationArrowHoverClassicColor
+  )};
             ` : `
                 ${navigationArrowHoverClassicColor ? `background: ${navigationArrowHoverClassicColor};` : ""}
             `}
@@ -6112,7 +6180,14 @@ var generateBaseSliderStyle = (attributes2) => {
         }
 
         .${blockId} .swiper-pagination {
-            ${paginationType === "progressbar" ? paginationProgressbarPosition.Desktop ? `top: ${paginationProgressbarPosition.Desktop}${paginationProgressbarPositionUnits.Desktop} !important;` : "" : paginationDotsPosition.Desktop ? `bottom: ${paginationDotsPosition.Desktop}${paginationDotsPositionUnits.Desktop} !important;` : ""}
+            ${getPaginationPositionCss(
+    paginationType,
+    paginationProgressbarPosition,
+    paginationProgressbarPositionUnits,
+    paginationDotsPosition,
+    paginationDotsPositionUnits,
+    "Desktop"
+  )}
             ${paginationDotsDesktopMarginCssStyle ? `margin: ${paginationDotsDesktopMarginCssStyle};` : ""}
         }
 
@@ -6176,7 +6251,11 @@ var generateBaseSliderStyle = (attributes2) => {
             .${blockId}.gslider-testimonial-wrapper .swiper-pagination-bullets.swiper-pagination-horizontal,
             .${blockId}.gslider-testimonial-wrapper .swiper-pagination-custom,
             .${blockId}.gslider-testimonial-wrapper .swiper-pagination-fraction {
-                bottom: -${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;
+                bottom: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )} !important;
             }
         ` : ""}
 
@@ -6195,7 +6274,15 @@ var generateBaseSliderStyle = (attributes2) => {
                 bottom: auto !important;
                 z-index: 100 !important;
                 pointer-events: auto !important;
-                ${verticalPaginationAlignment === "left" ? `left: -${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important; right: auto !important;` : `left: auto; right: -${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;`}
+                ${verticalPaginationAlignment === "left" ? `left: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )} !important; right: auto !important;` : `left: auto; right: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )} !important;`}
                 transform: translate3d(0, -50%, 0);
             }
             .${blockId} .swiper-pagination-vertical.swiper-pagination-clickable .swiper-pagination-bullet {
@@ -6216,13 +6303,25 @@ var generateBaseSliderStyle = (attributes2) => {
 
         ${paginationPositionType === "outside" && showPagination?.Desktop && (direction !== "vertical" || paginationType !== "bullets") ? `
         .${blockId}.gslider-testimonial-wrapper.has-pagination {
-            margin-bottom: ${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};
+            margin-bottom: ${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )};
         }
         ` : ""}
 
         ${paginationPositionType === "outside" && showPagination?.Desktop && direction === "vertical" && paginationType === "bullets" ? `
         .${blockId}.gslider-testimonial-wrapper.has-pagination {
-            ${verticalPaginationAlignment === "left" ? `margin-left: ${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"}; margin-right: 0;` : `margin-right: ${paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};`}
+            ${verticalPaginationAlignment === "left" ? `margin-left: ${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )}; margin-right: 0;` : `margin-right: ${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Desktop"]
+  )};`}
         }
         ` : ""}
 
@@ -6259,7 +6358,9 @@ var generateBaseSliderStyle = (attributes2) => {
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper {
                 ${contentWidth?.Tablet ? `max-width: ${contentWidth.Tablet}${contentWidthUnits?.Tablet};` : ""}
                 ${contentAlignment?.Tablet ? `text-align: ${contentAlignment.Tablet};` : ""}
-                ${contentHorizontalAlignment?.Tablet ? `align-items: ${contentHorizontalAlignment.Tablet === "left" ? "flex-start" : contentHorizontalAlignment.Tablet === "right" ? "flex-end" : "center"};` : ""}
+                ${contentHorizontalAlignment?.Tablet ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Tablet
+  )};` : ""}
 
                 ${contentHorizontalAlignment?.Tablet === "left" ? `margin-right: auto; margin-left: 0;` : ""}
                 ${contentHorizontalAlignment?.Tablet === "center" ? `margin-left: auto; margin-right: auto;` : ""}
@@ -6269,7 +6370,9 @@ var generateBaseSliderStyle = (attributes2) => {
 
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-testimonial-content-group,
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group {
-                ${contentHorizontalAlignment?.Tablet ? `align-items: ${contentHorizontalAlignment.Tablet === "left" ? "flex-start" : contentHorizontalAlignment.Tablet === "right" ? "flex-end" : "center"};` : ""}
+                ${contentHorizontalAlignment?.Tablet ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Tablet
+  )};` : ""}
             }
 
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group .gslider-author-meta {
@@ -6364,7 +6467,9 @@ var generateBaseSliderStyle = (attributes2) => {
                 ${ratingTabletPaddingCssStyle ? `padding: ${ratingTabletPaddingCssStyle};` : ""}
             }
             .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-inner {
-                justify-content: ${contentHorizontalAlignment.Tablet === "left" ? "flex-start" : contentHorizontalAlignment.Tablet === "right" ? "flex-end" : "center"};
+                justify-content: ${getFlexAlignment(
+    contentHorizontalAlignment.Tablet
+  )};
                 gap: ${ratingNumberGap.Tablet ? `${ratingNumberGap.Tablet}${ratingNumberGapUnits.Tablet}` : "10px"};
             }
             .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-inner .gslider-testimonial-rating-wrap {
@@ -6471,7 +6576,14 @@ var generateBaseSliderStyle = (attributes2) => {
             }
 
             .${blockId} .swiper-pagination {
-                ${paginationType === "progressbar" ? paginationProgressbarPosition.Tablet ? `top: ${paginationProgressbarPosition.Tablet}${paginationProgressbarPositionUnits.Tablet} !important;` : "" : paginationDotsPosition.Tablet ? `bottom: ${paginationDotsPosition.Tablet}${paginationDotsPositionUnits.Tablet} !important;` : ""}
+                ${getPaginationPositionCss(
+    paginationType,
+    paginationProgressbarPosition,
+    paginationProgressbarPositionUnits,
+    paginationDotsPosition,
+    paginationDotsPositionUnits,
+    "Tablet"
+  )}
                 ${paginationDotsTabletMarginCssStyle ? `margin: ${paginationDotsTabletMarginCssStyle};` : ""}
             }
 
@@ -6505,7 +6617,11 @@ var generateBaseSliderStyle = (attributes2) => {
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-bullets.swiper-pagination-horizontal,
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-custom,
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-fraction {
-                    bottom: -${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;
+                    bottom: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Tablet", "Desktop"]
+  )} !important;
                 }
             ` : ""}
 
@@ -6516,33 +6632,51 @@ var generateBaseSliderStyle = (attributes2) => {
                     bottom: auto !important;
                     z-index: 100 !important;
                     pointer-events: auto !important;
-                    ${verticalPaginationAlignment === "left" ? `left: -${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important; right: auto !important;` : `left: auto; right: -${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;`}
+                    ${verticalPaginationAlignment === "left" ? `left: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Tablet", "Desktop"]
+  )} !important; right: auto !important;` : `left: auto; right: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Tablet", "Desktop"]
+  )} !important;`}
                     transform: translate3d(0, -50%, 0);
                 }
             ` : ""}
 
             ${paginationPositionType === "outside" && (direction !== "vertical" || paginationType !== "bullets") ? `
-                ${showPagination?.Tablet ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        margin-bottom: ${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};
-                    }
-                ` : showPagination?.Desktop ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        margin-bottom: 0;
-                    }
-                ` : ""}
+                ${getHasPaginationCss(
+    blockId,
+    showPagination,
+    "Tablet",
+    ["Desktop"],
+    `margin-bottom: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Tablet", "Desktop"]
+    )};`,
+    "margin-bottom: 0;"
+  )}
             ` : ""}
 
             ${paginationPositionType === "outside" && direction === "vertical" && paginationType === "bullets" ? `
-                ${showPagination?.Tablet ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        ${verticalPaginationAlignment === "left" ? `margin-left: ${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"}; margin-right: 0;` : `margin-right: ${paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};`}
-                    }
-                ` : showPagination?.Desktop ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        ${verticalPaginationAlignment === "left" ? `margin-left: 0;` : `margin-right: 0;`}
-                    }
-                ` : ""}
+                ${getHasPaginationCss(
+    blockId,
+    showPagination,
+    "Tablet",
+    ["Desktop"],
+    verticalPaginationAlignment === "left" ? `margin-left: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Tablet", "Desktop"]
+    )}; margin-right: 0;` : `margin-right: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Tablet", "Desktop"]
+    )};`,
+    verticalPaginationAlignment === "left" ? "margin-left: 0;" : "margin-right: 0;"
+  )}
             ` : ""}
         }
         
@@ -6580,7 +6714,9 @@ var generateBaseSliderStyle = (attributes2) => {
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper {
                 ${contentWidth?.Mobile ? `max-width: ${contentWidth.Mobile}${contentWidthUnits?.Mobile};` : ""}
                 ${contentAlignment?.Mobile ? `text-align: ${contentAlignment.Mobile};` : ""}
-                ${contentHorizontalAlignment?.Mobile ? `align-items: ${contentHorizontalAlignment.Mobile === "left" ? "flex-start" : contentHorizontalAlignment.Mobile === "right" ? "flex-end" : "center"};` : ""}
+                ${contentHorizontalAlignment?.Mobile ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Mobile
+  )};` : ""}
 
                 ${contentHorizontalAlignment?.Mobile === "left" ? `margin-right: auto; margin-left: 0;` : ""}
                 ${contentHorizontalAlignment?.Mobile === "center" ? `margin-left: auto; margin-right: auto;` : ""}
@@ -6590,7 +6726,9 @@ var generateBaseSliderStyle = (attributes2) => {
 
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-testimonial-content-group,
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group {
-                ${contentHorizontalAlignment?.Mobile ? `align-items: ${contentHorizontalAlignment.Mobile === "left" ? "flex-start" : contentHorizontalAlignment.Mobile === "right" ? "flex-end" : "center"};` : ""}
+                ${contentHorizontalAlignment?.Mobile ? `align-items: ${getFlexAlignment(
+    contentHorizontalAlignment.Mobile
+  )};` : ""}
             }
 
             .${blockId}.gslider-testimonial-wrapper .gslider-content-wrapper .gslider-content-inner-wrapper .gslider-author-info-group .gslider-author-meta {
@@ -6685,7 +6823,9 @@ var generateBaseSliderStyle = (attributes2) => {
                 ${ratingMobilePaddingCssStyle ? `padding: ${ratingMobilePaddingCssStyle};` : ""}
             }
             .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-inner {
-                justify-content: ${contentHorizontalAlignment.Mobile === "left" ? "flex-start" : contentHorizontalAlignment.Mobile === "right" ? "flex-end" : "center"};
+                justify-content: ${getFlexAlignment(
+    contentHorizontalAlignment.Mobile
+  )};
                 gap: ${ratingNumberGap.Mobile ? `${ratingNumberGap.Mobile}${ratingNumberGapUnits.Mobile}` : "10px"};
             }
             .${blockId} .gslider-testimonial-rating-wrapper .gslider-testimonial-rating-wrap {
@@ -6792,7 +6932,14 @@ var generateBaseSliderStyle = (attributes2) => {
             }
 
             .${blockId} .swiper-pagination {
-                ${paginationType === "progressbar" ? paginationProgressbarPosition.Mobile ? `top: ${paginationProgressbarPosition.Mobile}${paginationProgressbarPositionUnits.Mobile} !important;` : "" : paginationDotsPosition.Mobile ? `bottom: ${paginationDotsPosition.Mobile}${paginationDotsPositionUnits.Mobile} !important;` : ""}
+                ${getPaginationPositionCss(
+    paginationType,
+    paginationProgressbarPosition,
+    paginationProgressbarPositionUnits,
+    paginationDotsPosition,
+    paginationDotsPositionUnits,
+    "Mobile"
+  )}
                 ${paginationDotsMobileMarginCssStyle ? `margin: ${paginationDotsMobileMarginCssStyle};` : ""}
             }
 
@@ -6826,7 +6973,11 @@ var generateBaseSliderStyle = (attributes2) => {
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-bullets.swiper-pagination-horizontal,
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-custom,
                 .${blockId}.gslider-testimonial-wrapper .swiper-pagination-fraction {
-                    bottom: -${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;
+                    bottom: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Mobile", "Tablet", "Desktop"]
+  )} !important;
                 }
             ` : ""}
 
@@ -6837,33 +6988,51 @@ var generateBaseSliderStyle = (attributes2) => {
                     bottom: auto !important;
                     z-index: 100 !important;
                     pointer-events: auto !important;
-                    ${verticalPaginationAlignment === "left" ? `left: -${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important; right: auto !important;` : `left: auto; right: -${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"} !important;`}
+                    ${verticalPaginationAlignment === "left" ? `left: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Mobile", "Tablet", "Desktop"]
+  )} !important; right: auto !important;` : `left: auto; right: -${getResponsiveOutsideOffset(
+    paginationOutsideOffset,
+    paginationOutsideOffsetUnits,
+    ["Mobile", "Tablet", "Desktop"]
+  )} !important;`}
                     transform: translate3d(0, -50%, 0);
                 }
             ` : ""}
 
             ${paginationPositionType === "outside" && (direction !== "vertical" || paginationType !== "bullets") ? `
-                ${showPagination?.Mobile ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        margin-bottom: ${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};
-                    }
-                ` : showPagination?.Desktop || showPagination?.Tablet ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        margin-bottom: 0;
-                    }
-                ` : ""}
+                ${getHasPaginationCss(
+    blockId,
+    showPagination,
+    "Mobile",
+    ["Desktop", "Tablet"],
+    `margin-bottom: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Mobile", "Tablet", "Desktop"]
+    )};`,
+    "margin-bottom: 0;"
+  )}
             ` : ""}
 
             ${paginationPositionType === "outside" && direction === "vertical" && paginationType === "bullets" ? `
-                ${showPagination?.Mobile ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        ${verticalPaginationAlignment === "left" ? `margin-left: ${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"}; margin-right: 0;` : `margin-right: ${paginationOutsideOffset?.Mobile ? `${paginationOutsideOffset.Mobile}${paginationOutsideOffsetUnits?.Mobile || "px"}` : paginationOutsideOffset?.Tablet ? `${paginationOutsideOffset.Tablet}${paginationOutsideOffsetUnits?.Tablet || "px"}` : paginationOutsideOffset?.Desktop ? `${paginationOutsideOffset.Desktop}${paginationOutsideOffsetUnits?.Desktop || "px"}` : "30px"};`}
-                    }
-                ` : showPagination?.Desktop || showPagination?.Tablet ? `
-                    .${blockId}.gslider-testimonial-wrapper.has-pagination {
-                        ${verticalPaginationAlignment === "left" ? `margin-left: 0;` : `margin-right: 0;`}
-                    }
-                ` : ""}
+                ${getHasPaginationCss(
+    blockId,
+    showPagination,
+    "Mobile",
+    ["Desktop", "Tablet"],
+    verticalPaginationAlignment === "left" ? `margin-left: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Mobile", "Tablet", "Desktop"]
+    )}; margin-right: 0;` : `margin-right: ${getResponsiveOutsideOffset(
+      paginationOutsideOffset,
+      paginationOutsideOffsetUnits,
+      ["Mobile", "Tablet", "Desktop"]
+    )};`,
+    verticalPaginationAlignment === "left" ? "margin-left: 0;" : "margin-right: 0;"
+  )}
             ` : ""}
         }
     `;
