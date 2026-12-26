@@ -145,6 +145,26 @@ var settingsAttributes = {
       Mobile: 1e3
     }
   },
+  showAutoplayProgress: {
+    type: "boolean",
+    default: false
+  },
+  autoplayProgressPosition: {
+    type: "string",
+    default: "bottom"
+  },
+  autoplayProgressColor: {
+    type: "string",
+    default: "#007cba"
+  },
+  autoplayProgressHeight: {
+    type: "object",
+    default: {
+      Desktop: 3,
+      Tablet: 3,
+      Mobile: 3
+    }
+  },
   infiniteLoop: {
     type: "boolean",
     default: true
@@ -3041,6 +3061,13 @@ var showsPlayPause = ({
   showPlayPause
 }) => autoplay === true && showPlayPause === true;
 
+// ../../src/blocks/image-slider/progressLine.ts
+var showsProgressLine = ({
+  autoplay,
+  showAutoplayProgress
+}) => autoplay === true && showAutoplayProgress === true;
+var progressLine_default = showsProgressLine;
+
 // ../../src/blocks/image-slider/slowZoom.ts
 var hasSlowZoom = ({
   kenBurnsEffect
@@ -3128,6 +3155,7 @@ function Save({ attributes: attributes2 }) {
     speed,
     autoplay,
     autoplayDelay,
+    autoplayProgressPosition,
     infiniteLoop,
     rewind,
     centeredSlides,
@@ -3480,7 +3508,15 @@ function Save({ attributes: attributes2 }) {
               className: "swiper-pagination swiper-pagination-image-slider",
               "aria-label": "Carousel pagination"
             }
-          ) })
+          ) }),
+          hasSlides && progressLine_default(attributes2) && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            "div",
+            {
+              className: `gslider-autoplay-progress position-${autoplayProgressPosition}`,
+              "aria-hidden": "true",
+              children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "gslider-autoplay-progress-fill" })
+            }
+          )
         ] }),
         anyNavigationEnabled && !navigationArrowsIconSwitcher && navigationArrowPositionType === "outside" && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
           "div",
@@ -5136,6 +5172,28 @@ var buildPaginationMobile = (attributes2) => {
 	`;
 };
 
+// ../../src/blocks/image-slider/styling/buildProgressLineStyles.ts
+var progressHeightOf = ({
+  autoplayProgressHeight
+}, device) => `${Number(autoplayProgressHeight?.[device]) || 3}px`;
+var buildProgressLine = (attributes2, device) => {
+  if (!progressLine_default(attributes2)) {
+    return "";
+  }
+  const { blockId, autoplayProgressColor } = attributes2;
+  const color = device === "Desktop" && autoplayProgressColor ? `--gslider-autoplay-progress-color: ${autoplayProgressColor};` : "";
+  return `
+        .${blockId}.gslider-image-slider-wrapper {
+            --gslider-autoplay-progress-height: ${progressHeightOf(
+    attributes2,
+    device
+  )};
+            ${color}
+        }
+    `;
+};
+var buildProgressLineStyles_default = buildProgressLine;
+
 // ../../src/blocks/image-slider/styling/buildSlowZoomStyles.ts
 var POSITION = /^(top|center|bottom) (left|center|right)$/;
 var durationOf = (attributes2, device) => {
@@ -5240,6 +5298,8 @@ var generateImageSliderStyle = (attributes2) => {
 
         ${buildThumbnailStyles_default(attributes2, "Desktop")}
 
+        ${buildProgressLineStyles_default(attributes2, "Desktop")}
+
         @media only screen and (max-width: 1024px) {
 
             ${buildGlobalTablet(attributes2)}
@@ -5259,6 +5319,8 @@ var generateImageSliderStyle = (attributes2) => {
             ${buildSlowZoomStyles_default(attributes2, "Tablet")}
 
             ${buildThumbnailStyles_default(attributes2, "Tablet")}
+
+            ${buildProgressLineStyles_default(attributes2, "Tablet")}
         }
         
         @media only screen and (max-width: 767px) {
@@ -5280,6 +5342,8 @@ var generateImageSliderStyle = (attributes2) => {
             ${buildSlowZoomStyles_default(attributes2, "Mobile")}
 
             ${buildThumbnailStyles_default(attributes2, "Mobile")}
+
+            ${buildProgressLineStyles_default(attributes2, "Mobile")}
         }
     `;
   return `${imageSliderCSS}`.replace(/\s+/g, " ").trim();
