@@ -23,6 +23,7 @@ import { useDispatch } from '@wordpress/data';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import renderSVG from '@Components/icon-picker/components/icon-picker/controls/renderIcon';
 import keepArrowsAboveCaptions from '@Carousel/arrowsAboveCaptions';
+import { initAutoplayVideos } from '@Carousel/autoplayVideo';
 import { autoWidthOf, perViewFor } from '@Carousel/autoWidth';
 import bindKenBurns from '@Carousel/kenBurns';
 import { resolveAlt } from '@Carousel/imageAlt';
@@ -34,6 +35,7 @@ import { createThumbsNav } from '@Carousel/thumbsNav';
 import SwitchToBlockSettings from '@Utils/switchToBlockSettings';
 import { creativeTransition } from '@Carousel/creativeTransitions';
 import { fitLoop, keepSwipeInOrder } from '@Carousel/fitColumns';
+import { keepFocusedSlideInView } from '@Carousel/focusScroll';
 import { slidesPerGroup, stepsOf } from '@Carousel/slidesPerStep';
 import Inspector from './inspector';
 import SlideTextPopover from './components/SlideTextPopover';
@@ -67,7 +69,7 @@ import generateImageSliderStyle from './styling';
 import { progressHeightOf } from './styling/buildProgressLineStyles';
 import { thumbnailProperties } from './styling/buildThumbnailStyles';
 import { thumbnailGapOf } from './thumbnailStrip';
-import { isFileVideo } from './videoFile';
+import { isBackgroundVideo, isFileVideo } from './videoFile';
 import visibleSlides from './visibleSlides';
 import usePausedPreview from './usePausedPreview';
 import type { Swiper, SwiperOptions } from 'swiper/types';
@@ -228,6 +230,9 @@ export default function Edit( {
 		toggle: togglePreview,
 		reset: resetPreview,
 	} = usePausedPreview( swiperInstanceRef, showsButton );
+	const loopingVideosRef = useRef< ReturnType<
+		typeof initAutoplayVideos
+	> | null >( null );
 
 	const shownImages = visibleSlides( images );
 	// As save.tsx counts them.
@@ -483,6 +488,9 @@ export default function Edit( {
 		);
 		thumbnails?.attach( swiperInstanceRef.current );
 		keepSwipeInOrder( swiperInstanceRef.current );
+		// Safari scrolls to a button that gets the focus back, on top of the
+		// move of the slider to its slide.
+		keepFocusedSlideInView( swiperContainerRef.current );
 		nameBullets( swiperInstanceRef.current );
 		const unbindKenBurns = hasSlowZoom( { kenBurnsEffect } )
 			? bindKenBurns( swiperInstanceRef.current )
@@ -493,12 +501,22 @@ export default function Edit( {
 					progressFillRef.current
 			  )
 			: null;
+		loopingVideosRef.current = images.some( isBackgroundVideo )
+			? initAutoplayVideos(
+					swiperContainerRef.current.closest< HTMLElement >(
+						'.gslider-image-slider-wrapper'
+					)!,
+					swiperContainerRef.current
+			  )
+			: null;
 		resetPreview();
 
 		// Cleanup on unmount or before re-initialization
 		return () => {
 			unbindKenBurns?.();
 			unbindProgress?.();
+			loopingVideosRef.current?.destroy();
+			loopingVideosRef.current = null;
 			if ( swiperInstanceRef.current ) {
 				const { slides } = swiperInstanceRef.current;
 				swiperInstanceRef.current.destroy( true, true );
@@ -558,6 +576,11 @@ export default function Edit( {
 	useEffect( () => {
 		stripSwiperRef.current?.update();
 	}, [ thumbnailsPerView ] );
+
+	/** A looping video comes with the button, also into a running slider. */
+	useEffect( () => {
+		loopingVideosRef.current?.sync();
+	}, [ showsButton ] );
 
 	/** Starts again when there are other images or arrows to look at. */
 	useEffect( () => {
@@ -814,13 +837,39 @@ export default function Edit( {
 	};
 
 	/**
-	 * Render the media of one slide: an embed poster, a lightbox link, or the image.
+	 * Render the media of one slide: a looping video, an embed poster, a lightbox
+	 * link, or the image.
 	 *
-	 * The three cases used to be one nested conditional in the slide's JSX.
+	 * The cases used to be one nested conditional in the slide's JSX.
 	 * @param item The slide's own item.
 	 * @return The element to show for it.
 	 */
 	const renderItemMedia = ( item: SliderImage ) => {
+		if ( isBackgroundVideo( item ) ) {
+			return (
+				<div className="gslider-autoplay-video-box">
+					<img
+						src={ item.url }
+						alt={ altOf( item, 'image', false ) }
+						loading={ enableLazyLoad ? 'lazy' : undefined }
+					/>
+					{ /* None without the button that stops it: the only one is
+					     in a hidden slide */ }
+					{ showsButton && (
+						<video
+							className="gslider-autoplay-video"
+							src={ item.videoFileUrl }
+							muted
+							loop
+							playsInline
+							preload="none"
+							aria-hidden="true"
+						/>
+					) }
+				</div>
+			);
+		}
+
 		if ( isExternalVideo( item ) || isFileVideo( item ) ) {
 			return (
 				<div className="gslider-embed-video gslider-embed-video-editor">
